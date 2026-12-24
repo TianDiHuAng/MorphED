@@ -1,0 +1,72 @@
+[
+  {
+    "name": "MorphED-finetuning-01.zip",
+    "sha256": "9a4d6752a7a6c97a8b961cb4bbd7306c18239e3e7d356f507d1ce8cedfbdda9f",
+    "bytes": 511094619,
+    "files": 10997,
+    "uncompressed_bytes": 1835294671
+  },
+  {
+    "name": "MorphED-finetuning-02.zip",
+    "sha256": "d8ce82280b45ae7d521798fdafaf1713c7340d5c58b727aa7945d8bb7a8797bf",
+    "bytes": 512236975,
+    "files": 10997,
+    "uncompressed_bytes": 1836601361
+  },
+  {
+    "name": "MorphED-finetuning-03.zip",
+    "sha256": "0846d65f05ead50b92c13aec76f0e8355e9a2a4e00bb0b8f0dddd3a703a46a0f",
+    "bytes": 509970516,
+    "files": 10997,
+    "uncompressed_bytes": 1835437818
+  },
+  {
+    "name": "MorphED-finetuning-04.zip",
+    "sha256": "4cfec43dd7790f9c5a24aa13bfae141fcf211dbe2b48a1b5070e1bfe39cda7b5",
+    "bytes": 509729764,
+    "files": 10990,
+    "uncompressed_bytes": 1834715470
+  },
+  {
+    "name": "MorphED-finetuning-05.zip",
+    "sha256": "258098d94851865f57372df9c799c8817d65c81bf09f95cbd0702b14a72b511f",
+    "bytes": 510042063,
+    "files": 10990,
+    "uncompressed_bytes": 1834116239
+  },
+  {
+    "name": "MorphED-finetuning-06.zip",
+    "sha256": "ad398d567690b15ee2de6f898ded0bb83fee5fd644485d45d1bfd54927a9b155",
+    "bytes": 511401057,
+    "files": 10990,
+    "uncompressed_bytes": 1835201058
+  },
+  {
+    "name": "MorphED-results.zip",
+    "sha256": "e7199f63c77ed06c5726491114309e21375347cb718b4eed54a236d40364fb67",
+    "bytes": 38376324,
+    "files": 5,
+    "uncompressed_bytes": 38375402
+  },
+  {
+    "name": "MorphED-structures.zip",
+    "sha256": "687f173b795d0db51f8896fc42d919499cebaf882b22103b7b1184dc56a91d6f",
+    "bytes": 174538502,
+    "files": 102994,
+    "uncompressed_bytes": 579405097
+  },
+  {
+    "name": "MorphED-weights.zip",
+    "sha256": "ec52d7827fff0901b6d4550b11ffbb0b33d81dec7424957eb4f2b2f5c5eff9e0",
+    "bytes": 896295207,
+    "files": 8,
+    "uncompressed_bytes": 1043367702
+  },
+  {
+    "name": "MorphED-finetuning-indices.zip",
+    "bytes": 188747,
+    "files": 2,
+    "uncompressed_bytes": 188407,
+    "sha256": "9d7034f630a17c9ad07b3156217342598733ec5fa084bbb9f8aaf71e5882e329"
+  }
+]

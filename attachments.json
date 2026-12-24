@@ -1,0 +1,16 @@
+[
+  {
+    "name": "MorphED-benchmark.zip",
+    "sha256": "80905f2781e799f2c4a3156de0ed251ea534a77d9f23b6f36290e9ecbd88ad46",
+    "bytes": 336799329,
+    "files": 3915,
+    "uncompressed_bytes": 628732672
+  },
+  {
+    "name": "MorphED-filtered-indices.zip",
+    "bytes": 122347287,
+    "files": 3,
+    "uncompressed_bytes": 122346725,
+    "sha256": "809994f52262df610f0d42f85b445d29ae87328955c458117e6c12681849e03c"
+  }
+]

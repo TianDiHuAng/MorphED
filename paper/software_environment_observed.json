@@ -1,0 +1,13 @@
+{
+  "observed_on": "2026-12-22",
+  "scope": "Restored evaluation environment. This snapshot does not establish versions used for every reused historical score.",
+  "versions": {
+    "rdkit": "2025.9.2",
+    "posebusters": "0.6.5",
+    "vina": "1.2.7",
+    "meeko": "0.8.0",
+    "torch": "2.6.0+cu124",
+    "numpy": "2.2.6",
+    "scipy": "1.15.2"
+  }
+}

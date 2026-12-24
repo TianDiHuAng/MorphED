@@ -1,0 +1,115 @@
+{
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261221,
+  "intervals": {
+    "scaffold_hop_rate": [
+      0.3222803398058252,
+      0.39985436893203885
+    ],
+    "topology_hop_rate": [
+      0.19262135922330098,
+      0.24903033980582528
+    ],
+    "geometry3_rate": [
+      0.8113106796116505,
+      0.8663604368932041
+    ]
+  },
+  "shortlists": {
+    "molecules": {
+      "total_within_pocket_unique": 4091,
+      "pockets_at_least_1": 187,
+      "pockets_at_least_5": 162,
+      "pockets_at_least_10": 144
+    },
+    "scaffolds": {
+      "total_within_pocket_unique": 3267,
+      "pockets_at_least_1": 187,
+      "pockets_at_least_5": 157,
+      "pockets_at_least_10": 132
+    },
+    "topologies": {
+      "total_within_pocket_unique": 1517,
+      "pockets_at_least_1": 179,
+      "pockets_at_least_5": 120,
+      "pockets_at_least_10": 58
+    }
+  },
+  "thresholds": [
+    {
+      "shape": 0.75,
+      "phore_f1": 0.65,
+      "hits": 9324,
+      "pockets": 195
+    },
+    {
+      "shape": 0.75,
+      "phore_f1": 0.7,
+      "hits": 7694,
+      "pockets": 192
+    },
+    {
+      "shape": 0.75,
+      "phore_f1": 0.75,
+      "hits": 6068,
+      "pockets": 184
+    },
+    {
+      "shape": 0.8,
+      "phore_f1": 0.65,
+      "hits": 8939,
+      "pockets": 193
+    },
+    {
+      "shape": 0.8,
+      "phore_f1": 0.7,
+      "hits": 7437,
+      "pockets": 187
+    },
+    {
+      "shape": 0.8,
+      "phore_f1": 0.75,
+      "hits": 5908,
+      "pockets": 180
+    },
+    {
+      "shape": 0.85,
+      "phore_f1": 0.65,
+      "hits": 7559,
+      "pockets": 185
+    },
+    {
+      "shape": 0.85,
+      "phore_f1": 0.7,
+      "hits": 6415,
+      "pockets": 181
+    },
+    {
+      "shape": 0.85,
+      "phore_f1": 0.75,
+      "hits": 5212,
+      "pockets": 174
+    }
+  ],
+  "shortlist_properties": {
+    "5": {
+      "pockets": 187,
+      "qed": 0.5585152818637793,
+      "sa": 3.397338444920396,
+      "logp": 3.7905374046345837
+    },
+    "10": {
+      "pockets": 187,
+      "qed": 0.5558795650243645,
+      "sa": 3.4140195741387194,
+      "logp": 3.790090019183434
+    }
+  },
+  "ablation_difference": {
+    "mean": 0.4150485436893205,
+    "ci95": [
+      0.3786407766990291,
+      0.4509708737864078
+    ]
+  }
+}

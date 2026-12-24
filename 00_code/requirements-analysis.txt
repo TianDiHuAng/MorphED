@@ -1,0 +1,11 @@
+matplotlib==3.10.3
+networkx==3.4.2
+numpy==2.2.6
+pandas==2.3.3
+posebusters==0.6.5
+PyYAML==6.0.3
+rdkit==2025.9.2
+scikit-learn==1.7.2
+scipy==1.15.2
+swanlab==0.7.2
+tqdm==4.67.1

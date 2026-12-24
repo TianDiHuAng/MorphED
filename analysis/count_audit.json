@@ -1,0 +1,2109 @@
+{
+  "totals": {
+    "attempts": 20600,
+    "eligible": 13397,
+    "below_f1": 5960,
+    "hops": 7437,
+    "topology_hops": 4542,
+    "molecules": 4091,
+    "scaffolds": 3267,
+    "topologies": 1517
+  },
+  "percent_below_f1": 44.49,
+  "distribution": {
+    "scaffolds": {
+      "quartiles": [
+        5.0,
+        14.5,
+        22.0
+      ],
+      "pockets_ge_1_5_10": [
+        187,
+        157,
+        132
+      ]
+    },
+    "topologies": {
+      "quartiles": [
+        2.0,
+        6.0,
+        10.0
+      ],
+      "pockets_ge_1_5_10": [
+        179,
+        120,
+        58
+      ]
+    }
+  },
+  "example_features": {
+    "Donor": 2,
+    "Acceptor": 2,
+    "Aromatic": 1,
+    "Hydrophobe": 2,
+    "NegIonizable": 0,
+    "PosIonizable": 0
+  },
+  "pockets": {
+    "1b9v_pocket_1": {
+      "attempts": 100,
+      "eligible": 94,
+      "below_f1": 20,
+      "hops": 74,
+      "topology_hops": 72,
+      "molecules": 47,
+      "scaffolds": 15,
+      "topologies": 7
+    },
+    "1bcd_pocket_0": {
+      "attempts": 100,
+      "eligible": 0,
+      "below_f1": 0,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "1d3g_pocket_0": {
+      "attempts": 100,
+      "eligible": 45,
+      "below_f1": 0,
+      "hops": 45,
+      "topology_hops": 2,
+      "molecules": 8,
+      "scaffolds": 7,
+      "topologies": 2
+    },
+    "1e66_pocket_2": {
+      "attempts": 100,
+      "eligible": 68,
+      "below_f1": 39,
+      "hops": 29,
+      "topology_hops": 29,
+      "molecules": 22,
+      "scaffolds": 14,
+      "topologies": 10
+    },
+    "1efa_pocket_0": {
+      "attempts": 100,
+      "eligible": 64,
+      "below_f1": 47,
+      "hops": 17,
+      "topology_hops": 10,
+      "molecules": 13,
+      "scaffolds": 11,
+      "topologies": 4
+    },
+    "1em6_pocket_1": {
+      "attempts": 100,
+      "eligible": 2,
+      "below_f1": 2,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "1h00_pocket_0": {
+      "attempts": 100,
+      "eligible": 89,
+      "below_f1": 16,
+      "hops": 73,
+      "topology_hops": 5,
+      "molecules": 14,
+      "scaffolds": 8,
+      "topologies": 5
+    },
+    "1j4h_pocket_0": {
+      "attempts": 100,
+      "eligible": 79,
+      "below_f1": 12,
+      "hops": 67,
+      "topology_hops": 67,
+      "molecules": 39,
+      "scaffolds": 27,
+      "topologies": 19
+    },
+    "1kvo_pocket_0": {
+      "attempts": 100,
+      "eligible": 3,
+      "below_f1": 1,
+      "hops": 2,
+      "topology_hops": 2,
+      "molecules": 2,
+      "scaffolds": 2,
+      "topologies": 2
+    },
+    "1kz8_pocket_2": {
+      "attempts": 100,
+      "eligible": 34,
+      "below_f1": 8,
+      "hops": 26,
+      "topology_hops": 20,
+      "molecules": 21,
+      "scaffolds": 17,
+      "topologies": 9
+    },
+    "1l2s_pocket_0": {
+      "attempts": 100,
+      "eligible": 70,
+      "below_f1": 34,
+      "hops": 36,
+      "topology_hops": 25,
+      "molecules": 14,
+      "scaffolds": 10,
+      "topologies": 4
+    },
+    "1li4_pocket_1": {
+      "attempts": 100,
+      "eligible": 96,
+      "below_f1": 14,
+      "hops": 82,
+      "topology_hops": 32,
+      "molecules": 24,
+      "scaffolds": 16,
+      "topologies": 5
+    },
+    "1lru_pocket_0": {
+      "attempts": 100,
+      "eligible": 33,
+      "below_f1": 5,
+      "hops": 28,
+      "topology_hops": 25,
+      "molecules": 25,
+      "scaffolds": 18,
+      "topologies": 10
+    },
+    "1mv9_pocket_0": {
+      "attempts": 100,
+      "eligible": 0,
+      "below_f1": 0,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "1njs_pocket_0": {
+      "attempts": 100,
+      "eligible": 31,
+      "below_f1": 19,
+      "hops": 12,
+      "topology_hops": 8,
+      "molecules": 12,
+      "scaffolds": 10,
+      "topologies": 5
+    },
+    "1q4x_pocket_0": {
+      "attempts": 100,
+      "eligible": 71,
+      "below_f1": 29,
+      "hops": 42,
+      "topology_hops": 42,
+      "molecules": 26,
+      "scaffolds": 15,
+      "topologies": 10
+    },
+    "1qw6_pocket_2": {
+      "attempts": 100,
+      "eligible": 0,
+      "below_f1": 0,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "1r9o_pocket_1": {
+      "attempts": 100,
+      "eligible": 21,
+      "below_f1": 9,
+      "hops": 12,
+      "topology_hops": 12,
+      "molecules": 11,
+      "scaffolds": 4,
+      "topologies": 2
+    },
+    "1s3b_pocket_0": {
+      "attempts": 100,
+      "eligible": 45,
+      "below_f1": 31,
+      "hops": 14,
+      "topology_hops": 12,
+      "molecules": 9,
+      "scaffolds": 6,
+      "topologies": 3
+    },
+    "1shj_pocket_0": {
+      "attempts": 100,
+      "eligible": 20,
+      "below_f1": 18,
+      "hops": 2,
+      "topology_hops": 2,
+      "molecules": 1,
+      "scaffolds": 1,
+      "topologies": 1
+    },
+    "1sj0_pocket_0": {
+      "attempts": 100,
+      "eligible": 91,
+      "below_f1": 67,
+      "hops": 24,
+      "topology_hops": 16,
+      "molecules": 23,
+      "scaffolds": 23,
+      "topologies": 8
+    },
+    "1sqt_pocket_0": {
+      "attempts": 100,
+      "eligible": 99,
+      "below_f1": 6,
+      "hops": 93,
+      "topology_hops": 28,
+      "molecules": 27,
+      "scaffolds": 22,
+      "topologies": 9
+    },
+    "1udt_pocket_0": {
+      "attempts": 100,
+      "eligible": 59,
+      "below_f1": 33,
+      "hops": 26,
+      "topology_hops": 26,
+      "molecules": 23,
+      "scaffolds": 19,
+      "topologies": 10
+    },
+    "1uyg_pocket_0": {
+      "attempts": 100,
+      "eligible": 100,
+      "below_f1": 96,
+      "hops": 4,
+      "topology_hops": 0,
+      "molecules": 3,
+      "scaffolds": 3,
+      "topologies": 0
+    },
+    "1vso_pocket_0": {
+      "attempts": 100,
+      "eligible": 100,
+      "below_f1": 48,
+      "hops": 52,
+      "topology_hops": 22,
+      "molecules": 24,
+      "scaffolds": 9,
+      "topologies": 1
+    },
+    "1w7x_pocket_0": {
+      "attempts": 100,
+      "eligible": 79,
+      "below_f1": 18,
+      "hops": 61,
+      "topology_hops": 58,
+      "molecules": 57,
+      "scaffolds": 56,
+      "topologies": 27
+    },
+    "1w96_pocket_0": {
+      "attempts": 100,
+      "eligible": 2,
+      "below_f1": 2,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "1xl2_pocket_0": {
+      "attempts": 100,
+      "eligible": 85,
+      "below_f1": 67,
+      "hops": 18,
+      "topology_hops": 17,
+      "molecules": 17,
+      "scaffolds": 17,
+      "topologies": 16
+    },
+    "1ype_pocket_1": {
+      "attempts": 100,
+      "eligible": 85,
+      "below_f1": 20,
+      "hops": 65,
+      "topology_hops": 61,
+      "molecules": 61,
+      "scaffolds": 42,
+      "topologies": 23
+    },
+    "1zw5_pocket_1": {
+      "attempts": 100,
+      "eligible": 62,
+      "below_f1": 31,
+      "hops": 31,
+      "topology_hops": 11,
+      "molecules": 25,
+      "scaffolds": 12,
+      "topologies": 1
+    },
+    "2am9_pocket_0": {
+      "attempts": 100,
+      "eligible": 51,
+      "below_f1": 0,
+      "hops": 51,
+      "topology_hops": 33,
+      "molecules": 41,
+      "scaffolds": 32,
+      "topologies": 19
+    },
+    "2ayw_pocket_0": {
+      "attempts": 100,
+      "eligible": 62,
+      "below_f1": 27,
+      "hops": 35,
+      "topology_hops": 22,
+      "molecules": 33,
+      "scaffolds": 20,
+      "topologies": 12
+    },
+    "2azr_pocket_0": {
+      "attempts": 100,
+      "eligible": 9,
+      "below_f1": 4,
+      "hops": 5,
+      "topology_hops": 0,
+      "molecules": 2,
+      "scaffolds": 1,
+      "topologies": 0
+    },
+    "2b8t_pocket_0": {
+      "attempts": 100,
+      "eligible": 80,
+      "below_f1": 11,
+      "hops": 69,
+      "topology_hops": 13,
+      "molecules": 28,
+      "scaffolds": 17,
+      "topologies": 2
+    },
+    "2bu6_pocket_0": {
+      "attempts": 100,
+      "eligible": 39,
+      "below_f1": 24,
+      "hops": 15,
+      "topology_hops": 15,
+      "molecules": 12,
+      "scaffolds": 9,
+      "topologies": 6
+    },
+    "2bu7_pocket_0": {
+      "attempts": 100,
+      "eligible": 100,
+      "below_f1": 12,
+      "hops": 88,
+      "topology_hops": 1,
+      "molecules": 8,
+      "scaffolds": 3,
+      "topologies": 1
+    },
+    "2cnk_pocket_1": {
+      "attempts": 100,
+      "eligible": 1,
+      "below_f1": 1,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "2d5x_pocket_1": {
+      "attempts": 100,
+      "eligible": 8,
+      "below_f1": 8,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "2d5z_pocket_1": {
+      "attempts": 100,
+      "eligible": 90,
+      "below_f1": 38,
+      "hops": 52,
+      "topology_hops": 31,
+      "molecules": 15,
+      "scaffolds": 11,
+      "topologies": 7
+    },
+    "2e1w_pocket_0": {
+      "attempts": 100,
+      "eligible": 98,
+      "below_f1": 8,
+      "hops": 90,
+      "topology_hops": 74,
+      "molecules": 38,
+      "scaffolds": 19,
+      "topologies": 7
+    },
+    "2etr_pocket_0": {
+      "attempts": 100,
+      "eligible": 100,
+      "below_f1": 11,
+      "hops": 89,
+      "topology_hops": 2,
+      "molecules": 21,
+      "scaffolds": 5,
+      "topologies": 2
+    },
+    "2gtk_pocket_0": {
+      "attempts": 100,
+      "eligible": 69,
+      "below_f1": 33,
+      "hops": 36,
+      "topology_hops": 14,
+      "molecules": 21,
+      "scaffolds": 10,
+      "topologies": 4
+    },
+    "2h7l_pocket_1": {
+      "attempts": 100,
+      "eligible": 91,
+      "below_f1": 76,
+      "hops": 15,
+      "topology_hops": 10,
+      "molecules": 10,
+      "scaffolds": 10,
+      "topologies": 3
+    },
+    "2hai_pocket_2": {
+      "attempts": 100,
+      "eligible": 71,
+      "below_f1": 22,
+      "hops": 49,
+      "topology_hops": 49,
+      "molecules": 28,
+      "scaffolds": 20,
+      "topologies": 8
+    },
+    "2hv5_pocket_0": {
+      "attempts": 100,
+      "eligible": 77,
+      "below_f1": 14,
+      "hops": 63,
+      "topology_hops": 32,
+      "molecules": 24,
+      "scaffolds": 23,
+      "topologies": 6
+    },
+    "2hzi_pocket_0": {
+      "attempts": 100,
+      "eligible": 41,
+      "below_f1": 6,
+      "hops": 35,
+      "topology_hops": 33,
+      "molecules": 24,
+      "scaffolds": 22,
+      "topologies": 9
+    },
+    "2i0e_pocket_5": {
+      "attempts": 100,
+      "eligible": 70,
+      "below_f1": 61,
+      "hops": 9,
+      "topology_hops": 8,
+      "molecules": 9,
+      "scaffolds": 9,
+      "topologies": 6
+    },
+    "2i78_pocket_0": {
+      "attempts": 100,
+      "eligible": 97,
+      "below_f1": 20,
+      "hops": 77,
+      "topology_hops": 11,
+      "molecules": 37,
+      "scaffolds": 19,
+      "topologies": 5
+    },
+    "2ica_pocket_0": {
+      "attempts": 100,
+      "eligible": 77,
+      "below_f1": 4,
+      "hops": 73,
+      "topology_hops": 71,
+      "molecules": 54,
+      "scaffolds": 51,
+      "topologies": 26
+    },
+    "2jhr_pocket_1": {
+      "attempts": 100,
+      "eligible": 76,
+      "below_f1": 29,
+      "hops": 47,
+      "topology_hops": 40,
+      "molecules": 28,
+      "scaffolds": 21,
+      "topologies": 7
+    },
+    "2jjk_pocket_0": {
+      "attempts": 100,
+      "eligible": 0,
+      "below_f1": 0,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "2nnq_pocket_0": {
+      "attempts": 100,
+      "eligible": 70,
+      "below_f1": 30,
+      "hops": 40,
+      "topology_hops": 39,
+      "molecules": 31,
+      "scaffolds": 28,
+      "topologies": 16
+    },
+    "2of2_pocket_0": {
+      "attempts": 100,
+      "eligible": 97,
+      "below_f1": 70,
+      "hops": 27,
+      "topology_hops": 7,
+      "molecules": 15,
+      "scaffolds": 15,
+      "topologies": 4
+    },
+    "2oi0_pocket_0": {
+      "attempts": 100,
+      "eligible": 96,
+      "below_f1": 0,
+      "hops": 96,
+      "topology_hops": 1,
+      "molecules": 7,
+      "scaffolds": 5,
+      "topologies": 1
+    },
+    "2oj9_pocket_0": {
+      "attempts": 100,
+      "eligible": 93,
+      "below_f1": 90,
+      "hops": 3,
+      "topology_hops": 3,
+      "molecules": 3,
+      "scaffolds": 3,
+      "topologies": 2
+    },
+    "2ojg_pocket_0": {
+      "attempts": 100,
+      "eligible": 100,
+      "below_f1": 96,
+      "hops": 4,
+      "topology_hops": 0,
+      "molecules": 3,
+      "scaffolds": 3,
+      "topologies": 0
+    },
+    "2owb_pocket_0": {
+      "attempts": 100,
+      "eligible": 34,
+      "below_f1": 33,
+      "hops": 1,
+      "topology_hops": 1,
+      "molecules": 1,
+      "scaffolds": 1,
+      "topologies": 1
+    },
+    "2oyu_pocket_9": {
+      "attempts": 100,
+      "eligible": 77,
+      "below_f1": 9,
+      "hops": 68,
+      "topology_hops": 56,
+      "molecules": 60,
+      "scaffolds": 39,
+      "topologies": 12
+    },
+    "2p2i_pocket_0": {
+      "attempts": 100,
+      "eligible": 61,
+      "below_f1": 11,
+      "hops": 50,
+      "topology_hops": 22,
+      "molecules": 24,
+      "scaffolds": 24,
+      "topologies": 10
+    },
+    "2p54_pocket_0": {
+      "attempts": 100,
+      "eligible": 62,
+      "below_f1": 58,
+      "hops": 4,
+      "topology_hops": 1,
+      "molecules": 4,
+      "scaffolds": 2,
+      "topologies": 1
+    },
+    "2qd9_pocket_0": {
+      "attempts": 100,
+      "eligible": 39,
+      "below_f1": 21,
+      "hops": 18,
+      "topology_hops": 16,
+      "molecules": 18,
+      "scaffolds": 17,
+      "topologies": 8
+    },
+    "2rgp_pocket_0": {
+      "attempts": 100,
+      "eligible": 56,
+      "below_f1": 53,
+      "hops": 3,
+      "topology_hops": 3,
+      "molecules": 3,
+      "scaffolds": 3,
+      "topologies": 2
+    },
+    "2v3f_pocket_7": {
+      "attempts": 100,
+      "eligible": 0,
+      "below_f1": 0,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "2vpr_pocket_0": {
+      "attempts": 100,
+      "eligible": 66,
+      "below_f1": 43,
+      "hops": 23,
+      "topology_hops": 22,
+      "molecules": 23,
+      "scaffolds": 23,
+      "topologies": 18
+    },
+    "2vt4_pocket_0": {
+      "attempts": 100,
+      "eligible": 89,
+      "below_f1": 88,
+      "hops": 1,
+      "topology_hops": 0,
+      "molecules": 1,
+      "scaffolds": 1,
+      "topologies": 0
+    },
+    "2w4i_pocket_2": {
+      "attempts": 100,
+      "eligible": 80,
+      "below_f1": 10,
+      "hops": 70,
+      "topology_hops": 65,
+      "molecules": 45,
+      "scaffolds": 34,
+      "topologies": 20
+    },
+    "2ylo_pocket_1": {
+      "attempts": 100,
+      "eligible": 97,
+      "below_f1": 42,
+      "hops": 55,
+      "topology_hops": 21,
+      "molecules": 21,
+      "scaffolds": 20,
+      "topologies": 7
+    },
+    "2zdt_pocket_0": {
+      "attempts": 100,
+      "eligible": 90,
+      "below_f1": 2,
+      "hops": 88,
+      "topology_hops": 40,
+      "molecules": 34,
+      "scaffolds": 18,
+      "topologies": 7
+    },
+    "2zec_pocket_0": {
+      "attempts": 100,
+      "eligible": 97,
+      "below_f1": 1,
+      "hops": 96,
+      "topology_hops": 67,
+      "molecules": 23,
+      "scaffolds": 16,
+      "topologies": 10
+    },
+    "2znp_pocket_1": {
+      "attempts": 100,
+      "eligible": 57,
+      "below_f1": 4,
+      "hops": 53,
+      "topology_hops": 22,
+      "molecules": 34,
+      "scaffolds": 21,
+      "topologies": 11
+    },
+    "3bgs_pocket_0": {
+      "attempts": 100,
+      "eligible": 98,
+      "below_f1": 94,
+      "hops": 4,
+      "topology_hops": 4,
+      "molecules": 4,
+      "scaffolds": 4,
+      "topologies": 2
+    },
+    "3biz_pocket_0": {
+      "attempts": 100,
+      "eligible": 18,
+      "below_f1": 12,
+      "hops": 6,
+      "topology_hops": 6,
+      "molecules": 6,
+      "scaffolds": 6,
+      "topologies": 4
+    },
+    "3bkl_pocket_5": {
+      "attempts": 100,
+      "eligible": 17,
+      "below_f1": 0,
+      "hops": 17,
+      "topology_hops": 16,
+      "molecules": 17,
+      "scaffolds": 17,
+      "topologies": 11
+    },
+    "3bqd_pocket_0": {
+      "attempts": 100,
+      "eligible": 60,
+      "below_f1": 7,
+      "hops": 53,
+      "topology_hops": 53,
+      "molecules": 53,
+      "scaffolds": 53,
+      "topologies": 45
+    },
+    "3bwm_pocket_1": {
+      "attempts": 100,
+      "eligible": 27,
+      "below_f1": 27,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "3bz3_pocket_0": {
+      "attempts": 100,
+      "eligible": 91,
+      "below_f1": 68,
+      "hops": 23,
+      "topology_hops": 21,
+      "molecules": 21,
+      "scaffolds": 18,
+      "topologies": 13
+    },
+    "3bz7_pocket_0": {
+      "attempts": 100,
+      "eligible": 91,
+      "below_f1": 0,
+      "hops": 91,
+      "topology_hops": 54,
+      "molecules": 28,
+      "scaffolds": 24,
+      "topologies": 10
+    },
+    "3c4f_pocket_0": {
+      "attempts": 100,
+      "eligible": 99,
+      "below_f1": 70,
+      "hops": 29,
+      "topology_hops": 1,
+      "molecules": 5,
+      "scaffolds": 4,
+      "topologies": 1
+    },
+    "3ccw_pocket_0": {
+      "attempts": 100,
+      "eligible": 65,
+      "below_f1": 24,
+      "hops": 41,
+      "topology_hops": 16,
+      "molecules": 39,
+      "scaffolds": 17,
+      "topologies": 7
+    },
+    "3ceh_pocket_2": {
+      "attempts": 100,
+      "eligible": 94,
+      "below_f1": 62,
+      "hops": 32,
+      "topology_hops": 15,
+      "molecules": 19,
+      "scaffolds": 17,
+      "topologies": 8
+    },
+    "3chp_pocket_0": {
+      "attempts": 100,
+      "eligible": 33,
+      "below_f1": 3,
+      "hops": 30,
+      "topology_hops": 6,
+      "molecules": 12,
+      "scaffolds": 11,
+      "topologies": 4
+    },
+    "3cqw_pocket_1": {
+      "attempts": 100,
+      "eligible": 99,
+      "below_f1": 66,
+      "hops": 33,
+      "topology_hops": 6,
+      "molecules": 11,
+      "scaffolds": 8,
+      "topologies": 2
+    },
+    "3d0e_pocket_4": {
+      "attempts": 100,
+      "eligible": 94,
+      "below_f1": 89,
+      "hops": 5,
+      "topology_hops": 0,
+      "molecules": 4,
+      "scaffolds": 3,
+      "topologies": 0
+    },
+    "3d4q_pocket_0": {
+      "attempts": 100,
+      "eligible": 97,
+      "below_f1": 29,
+      "hops": 68,
+      "topology_hops": 57,
+      "molecules": 41,
+      "scaffolds": 36,
+      "topologies": 10
+    },
+    "3dba_pocket_0": {
+      "attempts": 100,
+      "eligible": 95,
+      "below_f1": 54,
+      "hops": 41,
+      "topology_hops": 28,
+      "molecules": 28,
+      "scaffolds": 24,
+      "topologies": 8
+    },
+    "3e37_pocket_2": {
+      "attempts": 100,
+      "eligible": 33,
+      "below_f1": 16,
+      "hops": 17,
+      "topology_hops": 15,
+      "molecules": 17,
+      "scaffolds": 17,
+      "topologies": 14
+    },
+    "3el8_pocket_0": {
+      "attempts": 100,
+      "eligible": 67,
+      "below_f1": 25,
+      "hops": 42,
+      "topology_hops": 29,
+      "molecules": 25,
+      "scaffolds": 23,
+      "topologies": 14
+    },
+    "3eml_pocket_0": {
+      "attempts": 100,
+      "eligible": 84,
+      "below_f1": 28,
+      "hops": 56,
+      "topology_hops": 40,
+      "molecules": 24,
+      "scaffolds": 21,
+      "topologies": 9
+    },
+    "3f07_pocket_0": {
+      "attempts": 100,
+      "eligible": 100,
+      "below_f1": 25,
+      "hops": 75,
+      "topology_hops": 34,
+      "molecules": 21,
+      "scaffolds": 13,
+      "topologies": 3
+    },
+    "3f9n_pocket_0": {
+      "attempts": 100,
+      "eligible": 65,
+      "below_f1": 63,
+      "hops": 2,
+      "topology_hops": 2,
+      "molecules": 2,
+      "scaffolds": 2,
+      "topologies": 2
+    },
+    "3frj_pocket_1": {
+      "attempts": 100,
+      "eligible": 98,
+      "below_f1": 87,
+      "hops": 11,
+      "topology_hops": 11,
+      "molecules": 5,
+      "scaffolds": 1,
+      "topologies": 1
+    },
+    "3g0e_pocket_0": {
+      "attempts": 100,
+      "eligible": 45,
+      "below_f1": 32,
+      "hops": 13,
+      "topology_hops": 13,
+      "molecules": 13,
+      "scaffolds": 12,
+      "topologies": 8
+    },
+    "3g6z_pocket_0": {
+      "attempts": 100,
+      "eligible": 70,
+      "below_f1": 51,
+      "hops": 19,
+      "topology_hops": 19,
+      "molecules": 19,
+      "scaffolds": 19,
+      "topologies": 18
+    },
+    "3g86_pocket_0": {
+      "attempts": 100,
+      "eligible": 35,
+      "below_f1": 17,
+      "hops": 18,
+      "topology_hops": 14,
+      "molecules": 18,
+      "scaffolds": 18,
+      "topologies": 12
+    },
+    "3h1v_pocket_1": {
+      "attempts": 100,
+      "eligible": 100,
+      "below_f1": 10,
+      "hops": 90,
+      "topology_hops": 5,
+      "molecules": 30,
+      "scaffolds": 25,
+      "topologies": 4
+    },
+    "3h7w_pocket_0": {
+      "attempts": 100,
+      "eligible": 52,
+      "below_f1": 52,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "3hl5_pocket_0": {
+      "attempts": 100,
+      "eligible": 83,
+      "below_f1": 14,
+      "hops": 69,
+      "topology_hops": 45,
+      "molecules": 62,
+      "scaffolds": 27,
+      "topologies": 8
+    },
+    "3hmm_pocket_0": {
+      "attempts": 100,
+      "eligible": 69,
+      "below_f1": 26,
+      "hops": 43,
+      "topology_hops": 6,
+      "molecules": 7,
+      "scaffolds": 7,
+      "topologies": 4
+    },
+    "3i0r_pocket_0": {
+      "attempts": 100,
+      "eligible": 73,
+      "below_f1": 17,
+      "hops": 56,
+      "topology_hops": 48,
+      "molecules": 42,
+      "scaffolds": 32,
+      "topologies": 16
+    },
+    "3kba_pocket_0": {
+      "attempts": 100,
+      "eligible": 66,
+      "below_f1": 40,
+      "hops": 26,
+      "topology_hops": 21,
+      "molecules": 19,
+      "scaffolds": 14,
+      "topologies": 4
+    },
+    "3kgc_pocket_1": {
+      "attempts": 100,
+      "eligible": 84,
+      "below_f1": 39,
+      "hops": 45,
+      "topology_hops": 12,
+      "molecules": 20,
+      "scaffolds": 15,
+      "topologies": 5
+    },
+    "3kl6_pocket_0": {
+      "attempts": 100,
+      "eligible": 99,
+      "below_f1": 0,
+      "hops": 99,
+      "topology_hops": 55,
+      "molecules": 31,
+      "scaffolds": 26,
+      "topologies": 6
+    },
+    "3krj_pocket_0": {
+      "attempts": 100,
+      "eligible": 67,
+      "below_f1": 65,
+      "hops": 2,
+      "topology_hops": 2,
+      "molecules": 2,
+      "scaffolds": 2,
+      "topologies": 2
+    },
+    "3l3m_pocket_0": {
+      "attempts": 100,
+      "eligible": 92,
+      "below_f1": 42,
+      "hops": 50,
+      "topology_hops": 0,
+      "molecules": 6,
+      "scaffolds": 5,
+      "topologies": 0
+    },
+    "3l5d_pocket_1": {
+      "attempts": 100,
+      "eligible": 84,
+      "below_f1": 22,
+      "hops": 62,
+      "topology_hops": 26,
+      "molecules": 43,
+      "scaffolds": 27,
+      "topologies": 6
+    },
+    "3lan_pocket_0": {
+      "attempts": 100,
+      "eligible": 92,
+      "below_f1": 16,
+      "hops": 76,
+      "topology_hops": 35,
+      "molecules": 55,
+      "scaffolds": 50,
+      "topologies": 6
+    },
+    "3ln1_pocket_15": {
+      "attempts": 100,
+      "eligible": 14,
+      "below_f1": 0,
+      "hops": 14,
+      "topology_hops": 1,
+      "molecules": 6,
+      "scaffolds": 6,
+      "topologies": 1
+    },
+    "3lpb_pocket_4": {
+      "attempts": 100,
+      "eligible": 42,
+      "below_f1": 8,
+      "hops": 34,
+      "topology_hops": 25,
+      "molecules": 25,
+      "scaffolds": 21,
+      "topologies": 12
+    },
+    "3lq8_pocket_0": {
+      "attempts": 100,
+      "eligible": 3,
+      "below_f1": 0,
+      "hops": 3,
+      "topology_hops": 3,
+      "molecules": 3,
+      "scaffolds": 3,
+      "topologies": 2
+    },
+    "3lu6_pocket_0": {
+      "attempts": 100,
+      "eligible": 97,
+      "below_f1": 1,
+      "hops": 96,
+      "topology_hops": 56,
+      "molecules": 36,
+      "scaffolds": 29,
+      "topologies": 6
+    },
+    "3lw0_pocket_0": {
+      "attempts": 100,
+      "eligible": 61,
+      "below_f1": 9,
+      "hops": 52,
+      "topology_hops": 48,
+      "molecules": 43,
+      "scaffolds": 42,
+      "topologies": 21
+    },
+    "3m2w_pocket_0": {
+      "attempts": 100,
+      "eligible": 42,
+      "below_f1": 38,
+      "hops": 4,
+      "topology_hops": 3,
+      "molecules": 4,
+      "scaffolds": 4,
+      "topologies": 3
+    },
+    "3m6f_pocket_0": {
+      "attempts": 100,
+      "eligible": 80,
+      "below_f1": 1,
+      "hops": 79,
+      "topology_hops": 66,
+      "molecules": 64,
+      "scaffolds": 63,
+      "topologies": 40
+    },
+    "3max_pocket_0": {
+      "attempts": 100,
+      "eligible": 98,
+      "below_f1": 13,
+      "hops": 85,
+      "topology_hops": 6,
+      "molecules": 12,
+      "scaffolds": 11,
+      "topologies": 4
+    },
+    "3mww_pocket_0": {
+      "attempts": 100,
+      "eligible": 84,
+      "below_f1": 23,
+      "hops": 61,
+      "topology_hops": 15,
+      "molecules": 39,
+      "scaffolds": 39,
+      "topologies": 13
+    },
+    "3nxo_pocket_0": {
+      "attempts": 100,
+      "eligible": 99,
+      "below_f1": 67,
+      "hops": 32,
+      "topology_hops": 9,
+      "molecules": 20,
+      "scaffolds": 14,
+      "topologies": 4
+    },
+    "3nxu_pocket_1": {
+      "attempts": 100,
+      "eligible": 0,
+      "below_f1": 0,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "3ny8_pocket_2": {
+      "attempts": 100,
+      "eligible": 67,
+      "below_f1": 67,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "3o2m_pocket_0": {
+      "attempts": 100,
+      "eligible": 67,
+      "below_f1": 25,
+      "hops": 42,
+      "topology_hops": 22,
+      "molecules": 24,
+      "scaffolds": 21,
+      "topologies": 7
+    },
+    "3o96_pocket_0": {
+      "attempts": 100,
+      "eligible": 13,
+      "below_f1": 11,
+      "hops": 2,
+      "topology_hops": 2,
+      "molecules": 2,
+      "scaffolds": 2,
+      "topologies": 2
+    },
+    "3odu_pocket_0": {
+      "attempts": 100,
+      "eligible": 84,
+      "below_f1": 74,
+      "hops": 10,
+      "topology_hops": 0,
+      "molecules": 7,
+      "scaffolds": 7,
+      "topologies": 0
+    },
+    "3pbl_pocket_1": {
+      "attempts": 100,
+      "eligible": 93,
+      "below_f1": 81,
+      "hops": 12,
+      "topology_hops": 11,
+      "molecules": 10,
+      "scaffolds": 7,
+      "topologies": 4
+    },
+    "3rnn_pocket_0": {
+      "attempts": 100,
+      "eligible": 19,
+      "below_f1": 15,
+      "hops": 4,
+      "topology_hops": 4,
+      "molecules": 4,
+      "scaffolds": 4,
+      "topologies": 3
+    },
+    "3rz3_pocket_0": {
+      "attempts": 100,
+      "eligible": 3,
+      "below_f1": 0,
+      "hops": 3,
+      "topology_hops": 3,
+      "molecules": 2,
+      "scaffolds": 2,
+      "topologies": 2
+    },
+    "3uo9_pocket_0": {
+      "attempts": 100,
+      "eligible": 56,
+      "below_f1": 3,
+      "hops": 53,
+      "topology_hops": 48,
+      "molecules": 41,
+      "scaffolds": 40,
+      "topologies": 9
+    },
+    "3zcw_pocket_1": {
+      "attempts": 100,
+      "eligible": 89,
+      "below_f1": 66,
+      "hops": 23,
+      "topology_hops": 21,
+      "molecules": 14,
+      "scaffolds": 13,
+      "topologies": 7
+    },
+    "4bbg_pocket_1": {
+      "attempts": 100,
+      "eligible": 58,
+      "below_f1": 28,
+      "hops": 30,
+      "topology_hops": 12,
+      "molecules": 14,
+      "scaffolds": 10,
+      "topologies": 6
+    },
+    "4bqh_pocket_0": {
+      "attempts": 100,
+      "eligible": 89,
+      "below_f1": 30,
+      "hops": 59,
+      "topology_hops": 44,
+      "molecules": 50,
+      "scaffolds": 44,
+      "topologies": 24
+    },
+    "4c7b_pocket_1": {
+      "attempts": 100,
+      "eligible": 87,
+      "below_f1": 0,
+      "hops": 87,
+      "topology_hops": 41,
+      "molecules": 23,
+      "scaffolds": 19,
+      "topologies": 2
+    },
+    "4cjn_pocket_0": {
+      "attempts": 100,
+      "eligible": 37,
+      "below_f1": 1,
+      "hops": 36,
+      "topology_hops": 30,
+      "molecules": 19,
+      "scaffolds": 15,
+      "topologies": 6
+    },
+    "4ebw_pocket_0": {
+      "attempts": 100,
+      "eligible": 68,
+      "below_f1": 23,
+      "hops": 45,
+      "topology_hops": 45,
+      "molecules": 22,
+      "scaffolds": 19,
+      "topologies": 7
+    },
+    "4fxy_pocket_0": {
+      "attempts": 100,
+      "eligible": 63,
+      "below_f1": 35,
+      "hops": 28,
+      "topology_hops": 28,
+      "molecules": 28,
+      "scaffolds": 28,
+      "topologies": 27
+    },
+    "4g1n_pocket_0": {
+      "attempts": 100,
+      "eligible": 90,
+      "below_f1": 3,
+      "hops": 87,
+      "topology_hops": 62,
+      "molecules": 63,
+      "scaffolds": 63,
+      "topologies": 24
+    },
+    "4ig3_pocket_1": {
+      "attempts": 100,
+      "eligible": 70,
+      "below_f1": 57,
+      "hops": 13,
+      "topology_hops": 13,
+      "molecules": 12,
+      "scaffolds": 12,
+      "topologies": 8
+    },
+    "4io8_pocket_0": {
+      "attempts": 100,
+      "eligible": 33,
+      "below_f1": 31,
+      "hops": 2,
+      "topology_hops": 2,
+      "molecules": 2,
+      "scaffolds": 2,
+      "topologies": 2
+    },
+    "4ja8_pocket_1": {
+      "attempts": 100,
+      "eligible": 4,
+      "below_f1": 4,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "4k5y_pocket_0": {
+      "attempts": 100,
+      "eligible": 100,
+      "below_f1": 1,
+      "hops": 99,
+      "topology_hops": 88,
+      "molecules": 31,
+      "scaffolds": 19,
+      "topologies": 4
+    },
+    "4luc_pocket_0": {
+      "attempts": 100,
+      "eligible": 64,
+      "below_f1": 24,
+      "hops": 40,
+      "topology_hops": 25,
+      "molecules": 34,
+      "scaffolds": 25,
+      "topologies": 13
+    },
+    "4mbs_pocket_0": {
+      "attempts": 100,
+      "eligible": 20,
+      "below_f1": 15,
+      "hops": 5,
+      "topology_hops": 5,
+      "molecules": 5,
+      "scaffolds": 5,
+      "topologies": 5
+    },
+    "4mqt_pocket_0": {
+      "attempts": 100,
+      "eligible": 74,
+      "below_f1": 58,
+      "hops": 16,
+      "topology_hops": 15,
+      "molecules": 15,
+      "scaffolds": 15,
+      "topologies": 10
+    },
+    "4nbn_pocket_0": {
+      "attempts": 100,
+      "eligible": 29,
+      "below_f1": 0,
+      "hops": 29,
+      "topology_hops": 17,
+      "molecules": 13,
+      "scaffolds": 11,
+      "topologies": 2
+    },
+    "4nld_pocket_1": {
+      "attempts": 100,
+      "eligible": 77,
+      "below_f1": 23,
+      "hops": 54,
+      "topology_hops": 43,
+      "molecules": 29,
+      "scaffolds": 20,
+      "topologies": 7
+    },
+    "4or2_pocket_0": {
+      "attempts": 100,
+      "eligible": 83,
+      "below_f1": 66,
+      "hops": 17,
+      "topology_hops": 7,
+      "molecules": 12,
+      "scaffolds": 12,
+      "topologies": 5
+    },
+    "4pa0_pocket_2": {
+      "attempts": 100,
+      "eligible": 96,
+      "below_f1": 81,
+      "hops": 15,
+      "topology_hops": 8,
+      "molecules": 10,
+      "scaffolds": 9,
+      "topologies": 2
+    },
+    "4phu_pocket_0": {
+      "attempts": 100,
+      "eligible": 54,
+      "below_f1": 31,
+      "hops": 23,
+      "topology_hops": 21,
+      "molecules": 17,
+      "scaffolds": 14,
+      "topologies": 8
+    },
+    "4qpl_pocket_0": {
+      "attempts": 100,
+      "eligible": 93,
+      "below_f1": 42,
+      "hops": 51,
+      "topology_hops": 50,
+      "molecules": 48,
+      "scaffolds": 42,
+      "topologies": 26
+    },
+    "4tpt_pocket_0": {
+      "attempts": 100,
+      "eligible": 78,
+      "below_f1": 9,
+      "hops": 69,
+      "topology_hops": 60,
+      "molecules": 24,
+      "scaffolds": 22,
+      "topologies": 6
+    },
+    "4tpw_pocket_1": {
+      "attempts": 100,
+      "eligible": 55,
+      "below_f1": 46,
+      "hops": 9,
+      "topology_hops": 8,
+      "molecules": 9,
+      "scaffolds": 9,
+      "topologies": 8
+    },
+    "4tvg_pocket_2": {
+      "attempts": 100,
+      "eligible": 98,
+      "below_f1": 46,
+      "hops": 52,
+      "topology_hops": 39,
+      "molecules": 16,
+      "scaffolds": 14,
+      "topologies": 4
+    },
+    "4wf2_pocket_0": {
+      "attempts": 100,
+      "eligible": 7,
+      "below_f1": 7,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "4wv7_pocket_0": {
+      "attempts": 100,
+      "eligible": 65,
+      "below_f1": 3,
+      "hops": 62,
+      "topology_hops": 50,
+      "molecules": 62,
+      "scaffolds": 56,
+      "topologies": 27
+    },
+    "4xnv_pocket_0": {
+      "attempts": 100,
+      "eligible": 91,
+      "below_f1": 60,
+      "hops": 31,
+      "topology_hops": 31,
+      "molecules": 8,
+      "scaffolds": 6,
+      "topologies": 3
+    },
+    "4zlo_pocket_2": {
+      "attempts": 100,
+      "eligible": 90,
+      "below_f1": 45,
+      "hops": 45,
+      "topology_hops": 12,
+      "molecules": 23,
+      "scaffolds": 20,
+      "topologies": 6
+    },
+    "4zsg_pocket_0": {
+      "attempts": 100,
+      "eligible": 85,
+      "below_f1": 51,
+      "hops": 34,
+      "topology_hops": 33,
+      "molecules": 9,
+      "scaffolds": 5,
+      "topologies": 2
+    },
+    "5ack_pocket_2": {
+      "attempts": 100,
+      "eligible": 12,
+      "below_f1": 12,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "5afj_pocket_1": {
+      "attempts": 100,
+      "eligible": 79,
+      "below_f1": 64,
+      "hops": 15,
+      "topology_hops": 10,
+      "molecules": 10,
+      "scaffolds": 8,
+      "topologies": 4
+    },
+    "5c4t_pocket_0": {
+      "attempts": 100,
+      "eligible": 55,
+      "below_f1": 48,
+      "hops": 7,
+      "topology_hops": 7,
+      "molecules": 7,
+      "scaffolds": 7,
+      "topologies": 5
+    },
+    "5d41_pocket_1": {
+      "attempts": 100,
+      "eligible": 74,
+      "below_f1": 22,
+      "hops": 52,
+      "topology_hops": 9,
+      "molecules": 11,
+      "scaffolds": 11,
+      "topologies": 5
+    },
+    "5f1v_pocket_0": {
+      "attempts": 100,
+      "eligible": 0,
+      "below_f1": 0,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "5h08_pocket_0": {
+      "attempts": 100,
+      "eligible": 80,
+      "below_f1": 1,
+      "hops": 79,
+      "topology_hops": 39,
+      "molecules": 44,
+      "scaffolds": 38,
+      "topologies": 16
+    },
+    "5h8q_pocket_0": {
+      "attempts": 100,
+      "eligible": 86,
+      "below_f1": 78,
+      "hops": 8,
+      "topology_hops": 1,
+      "molecules": 3,
+      "scaffolds": 3,
+      "topologies": 1
+    },
+    "5j94_pocket_0": {
+      "attempts": 100,
+      "eligible": 33,
+      "below_f1": 30,
+      "hops": 3,
+      "topology_hops": 2,
+      "molecules": 3,
+      "scaffolds": 3,
+      "topologies": 1
+    },
+    "5jwc_pocket_0": {
+      "attempts": 100,
+      "eligible": 51,
+      "below_f1": 24,
+      "hops": 27,
+      "topology_hops": 21,
+      "molecules": 26,
+      "scaffolds": 24,
+      "topologies": 16
+    },
+    "5jwc_pocket_1": {
+      "attempts": 100,
+      "eligible": 76,
+      "below_f1": 28,
+      "hops": 48,
+      "topology_hops": 48,
+      "molecules": 39,
+      "scaffolds": 35,
+      "topologies": 20
+    },
+    "5k5m_pocket_0": {
+      "attempts": 100,
+      "eligible": 33,
+      "below_f1": 2,
+      "hops": 31,
+      "topology_hops": 24,
+      "molecules": 30,
+      "scaffolds": 23,
+      "topologies": 13
+    },
+    "5m05_pocket_0": {
+      "attempts": 100,
+      "eligible": 86,
+      "below_f1": 29,
+      "hops": 57,
+      "topology_hops": 55,
+      "molecules": 51,
+      "scaffolds": 21,
+      "topologies": 5
+    },
+    "5m0e_pocket_3": {
+      "attempts": 100,
+      "eligible": 28,
+      "below_f1": 1,
+      "hops": 27,
+      "topology_hops": 20,
+      "molecules": 26,
+      "scaffolds": 24,
+      "topologies": 14
+    },
+    "5n69_pocket_3": {
+      "attempts": 100,
+      "eligible": 96,
+      "below_f1": 92,
+      "hops": 4,
+      "topology_hops": 4,
+      "molecules": 4,
+      "scaffolds": 3,
+      "topologies": 2
+    },
+    "5n9t_pocket_0": {
+      "attempts": 100,
+      "eligible": 71,
+      "below_f1": 55,
+      "hops": 16,
+      "topology_hops": 16,
+      "molecules": 16,
+      "scaffolds": 15,
+      "topologies": 13
+    },
+    "5nzm_pocket_0": {
+      "attempts": 100,
+      "eligible": 95,
+      "below_f1": 48,
+      "hops": 47,
+      "topology_hops": 36,
+      "molecules": 36,
+      "scaffolds": 28,
+      "topologies": 11
+    },
+    "5oug_pocket_0": {
+      "attempts": 100,
+      "eligible": 26,
+      "below_f1": 20,
+      "hops": 6,
+      "topology_hops": 6,
+      "molecules": 3,
+      "scaffolds": 2,
+      "topologies": 1
+    },
+    "5tcj_pocket_0": {
+      "attempts": 100,
+      "eligible": 98,
+      "below_f1": 8,
+      "hops": 90,
+      "topology_hops": 87,
+      "molecules": 15,
+      "scaffolds": 3,
+      "topologies": 2
+    },
+    "5ue4_pocket_0": {
+      "attempts": 100,
+      "eligible": 67,
+      "below_f1": 23,
+      "hops": 44,
+      "topology_hops": 38,
+      "molecules": 21,
+      "scaffolds": 18,
+      "topologies": 8
+    },
+    "5ugh_pocket_0": {
+      "attempts": 100,
+      "eligible": 91,
+      "below_f1": 24,
+      "hops": 67,
+      "topology_hops": 24,
+      "molecules": 15,
+      "scaffolds": 6,
+      "topologies": 1
+    },
+    "5urj_pocket_0": {
+      "attempts": 100,
+      "eligible": 81,
+      "below_f1": 28,
+      "hops": 53,
+      "topology_hops": 13,
+      "molecules": 19,
+      "scaffolds": 19,
+      "topologies": 9
+    },
+    "5v03_pocket_0": {
+      "attempts": 100,
+      "eligible": 84,
+      "below_f1": 62,
+      "hops": 22,
+      "topology_hops": 6,
+      "molecules": 13,
+      "scaffolds": 11,
+      "topologies": 1
+    },
+    "5vew_pocket_2": {
+      "attempts": 100,
+      "eligible": 47,
+      "below_f1": 39,
+      "hops": 8,
+      "topology_hops": 8,
+      "molecules": 7,
+      "scaffolds": 7,
+      "topologies": 5
+    },
+    "5we8_pocket_1": {
+      "attempts": 100,
+      "eligible": 68,
+      "below_f1": 9,
+      "hops": 59,
+      "topology_hops": 35,
+      "molecules": 24,
+      "scaffolds": 22,
+      "topologies": 9
+    },
+    "6bmr_pocket_0": {
+      "attempts": 100,
+      "eligible": 98,
+      "below_f1": 7,
+      "hops": 91,
+      "topology_hops": 61,
+      "molecules": 24,
+      "scaffolds": 23,
+      "topologies": 11
+    },
+    "6boj_pocket_0": {
+      "attempts": 100,
+      "eligible": 99,
+      "below_f1": 17,
+      "hops": 82,
+      "topology_hops": 51,
+      "molecules": 30,
+      "scaffolds": 19,
+      "topologies": 7
+    },
+    "6bpl_pocket_1": {
+      "attempts": 100,
+      "eligible": 63,
+      "below_f1": 38,
+      "hops": 25,
+      "topology_hops": 25,
+      "molecules": 25,
+      "scaffolds": 25,
+      "topologies": 20
+    },
+    "6c1r_pocket_3": {
+      "attempts": 100,
+      "eligible": 92,
+      "below_f1": 20,
+      "hops": 72,
+      "topology_hops": 72,
+      "molecules": 58,
+      "scaffolds": 56,
+      "topologies": 25
+    },
+    "6c99_pocket_0": {
+      "attempts": 100,
+      "eligible": 94,
+      "below_f1": 23,
+      "hops": 71,
+      "topology_hops": 26,
+      "molecules": 29,
+      "scaffolds": 26,
+      "topologies": 7
+    },
+    "6d20_pocket_1": {
+      "attempts": 100,
+      "eligible": 19,
+      "below_f1": 19,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "6e3u_pocket_0": {
+      "attempts": 100,
+      "eligible": 94,
+      "below_f1": 71,
+      "hops": 23,
+      "topology_hops": 22,
+      "molecules": 12,
+      "scaffolds": 11,
+      "topologies": 6
+    },
+    "6e5g_pocket_0": {
+      "attempts": 100,
+      "eligible": 0,
+      "below_f1": 0,
+      "hops": 0,
+      "topology_hops": 0,
+      "molecules": 0,
+      "scaffolds": 0,
+      "topologies": 0
+    },
+    "6eg3_pocket_0": {
+      "attempts": 100,
+      "eligible": 61,
+      "below_f1": 1,
+      "hops": 60,
+      "topology_hops": 19,
+      "molecules": 11,
+      "scaffolds": 10,
+      "topologies": 3
+    },
+    "6h8s_pocket_0": {
+      "attempts": 100,
+      "eligible": 97,
+      "below_f1": 10,
+      "hops": 87,
+      "topology_hops": 3,
+      "molecules": 14,
+      "scaffolds": 13,
+      "topologies": 1
+    },
+    "6iik_pocket_0": {
+      "attempts": 100,
+      "eligible": 65,
+      "below_f1": 36,
+      "hops": 29,
+      "topology_hops": 0,
+      "molecules": 3,
+      "scaffolds": 3,
+      "topologies": 0
+    },
+    "6li0_pocket_0": {
+      "attempts": 100,
+      "eligible": 46,
+      "below_f1": 8,
+      "hops": 38,
+      "topology_hops": 34,
+      "molecules": 34,
+      "scaffolds": 33,
+      "topologies": 16
+    },
+    "6mc1_pocket_0": {
+      "attempts": 100,
+      "eligible": 49,
+      "below_f1": 14,
+      "hops": 35,
+      "topology_hops": 21,
+      "molecules": 24,
+      "scaffolds": 19,
+      "topologies": 10
+    },
+    "6qzh_pocket_0": {
+      "attempts": 100,
+      "eligible": 86,
+      "below_f1": 67,
+      "hops": 19,
+      "topology_hops": 16,
+      "molecules": 18,
+      "scaffolds": 16,
+      "topologies": 5
+    },
+    "6sbv_pocket_0": {
+      "attempts": 100,
+      "eligible": 94,
+      "below_f1": 37,
+      "hops": 57,
+      "topology_hops": 38,
+      "molecules": 46,
+      "scaffolds": 29,
+      "topologies": 13
+    },
+    "6swx_pocket_0": {
+      "attempts": 100,
+      "eligible": 83,
+      "below_f1": 47,
+      "hops": 36,
+      "topology_hops": 29,
+      "molecules": 26,
+      "scaffolds": 20,
+      "topologies": 8
+    },
+    "6t65_pocket_0": {
+      "attempts": 100,
+      "eligible": 51,
+      "below_f1": 12,
+      "hops": 39,
+      "topology_hops": 28,
+      "molecules": 22,
+      "scaffolds": 20,
+      "topologies": 10
+    },
+    "6uel_pocket_0": {
+      "attempts": 100,
+      "eligible": 78,
+      "below_f1": 19,
+      "hops": 59,
+      "topology_hops": 23,
+      "molecules": 31,
+      "scaffolds": 24,
+      "topologies": 13
+    },
+    "6uxy_pocket_0": {
+      "attempts": 100,
+      "eligible": 95,
+      "below_f1": 23,
+      "hops": 72,
+      "topology_hops": 67,
+      "molecules": 43,
+      "scaffolds": 40,
+      "topologies": 12
+    },
+    "6vcb_pocket_0": {
+      "attempts": 100,
+      "eligible": 74,
+      "below_f1": 42,
+      "hops": 32,
+      "topology_hops": 11,
+      "molecules": 19,
+      "scaffolds": 18,
+      "topologies": 9
+    },
+    "6x82_pocket_0": {
+      "attempts": 100,
+      "eligible": 23,
+      "below_f1": 1,
+      "hops": 22,
+      "topology_hops": 22,
+      "molecules": 15,
+      "scaffolds": 15,
+      "topologies": 11
+    },
+    "6x9h_pocket_0": {
+      "attempts": 100,
+      "eligible": 85,
+      "below_f1": 55,
+      "hops": 30,
+      "topology_hops": 20,
+      "molecules": 14,
+      "scaffolds": 11,
+      "topologies": 7
+    },
+    "6xp9_pocket_0": {
+      "attempts": 100,
+      "eligible": 72,
+      "below_f1": 61,
+      "hops": 11,
+      "topology_hops": 10,
+      "molecules": 11,
+      "scaffolds": 11,
+      "topologies": 10
+    },
+    "6yuh_pocket_1": {
+      "attempts": 100,
+      "eligible": 99,
+      "below_f1": 66,
+      "hops": 33,
+      "topology_hops": 32,
+      "molecules": 25,
+      "scaffolds": 23,
+      "topologies": 9
+    },
+    "7aud_pocket_1": {
+      "attempts": 100,
+      "eligible": 31,
+      "below_f1": 0,
+      "hops": 31,
+      "topology_hops": 22,
+      "molecules": 27,
+      "scaffolds": 18,
+      "topologies": 7
+    },
+    "7djt_pocket_0": {
+      "attempts": 100,
+      "eligible": 92,
+      "below_f1": 65,
+      "hops": 27,
+      "topology_hops": 27,
+      "molecules": 24,
+      "scaffolds": 12,
+      "topologies": 6
+    },
+    "7ld3_pocket_1": {
+      "attempts": 100,
+      "eligible": 61,
+      "below_f1": 9,
+      "hops": 52,
+      "topology_hops": 48,
+      "molecules": 39,
+      "scaffolds": 32,
+      "topologies": 18
+    },
+    "830c_pocket_0": {
+      "attempts": 100,
+      "eligible": 79,
+      "below_f1": 69,
+      "hops": 10,
+      "topology_hops": 10,
+      "molecules": 10,
+      "scaffolds": 8,
+      "topologies": 7
+    }
+  }
+}

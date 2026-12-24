@@ -1,0 +1,10 @@
+{
+  "primary_model": "protein_pocket_filtered / Clean A6/B12",
+  "primary_checkpoint_sha256": "73bde39dd5fd361d36e9169b03178b58194845d06ea7300673ca94a1863779e6",
+  "primary_counts": {
+    "requests": 20600,
+    "scaffold_hops": 7437,
+    "topology_hops": 4542
+  },
+  "pocketxmol_reference_commit": "65488cf635c856101dbe703ac97e2f10f58e005c"
+}

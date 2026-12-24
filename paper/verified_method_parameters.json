@@ -1,0 +1,149 @@
+{
+  "scope": "Verified implementation details supporting the methods revision",
+  "density_source": {
+    "script": "../00_code/preprocessing/generate_chembl_cctbx_ed.py",
+    "hydrogens": "removed",
+    "occupancy": 1.0,
+    "B_factor_A2": 15.0,
+    "resolution_A": 2.0,
+    "fft_resolution_factor": 0.25,
+    "mask_radius_A": 2.5,
+    "storage_dtype": "float16",
+    "test_inputs": "frozen supplied arrays with original Cartesian grids"
+  },
+  "pharmacophore_evaluation": {
+    "feature_definition": "RDConfig.RDDataDir/BaseFeatures.fdef",
+    "sha256": "87ab54bd717af50a78a710d23e7737a2cafc96e5293bf6257ecdda86b6da3f65",
+    "families": [
+      "Donor",
+      "Acceptor",
+      "Aromatic",
+      "Hydrophobe",
+      "PosIonizable",
+      "NegIonizable"
+    ],
+    "matching_cutoff_A": 1.5,
+    "assignment": "maximum-cardinality, then minimum-distance one-to-one assignment within each family",
+    "duplicate_key": "feature family and sorted atom-index tuple"
+  },
+  "internal_geometry": {
+    "configuration": "dock_fast",
+    "fields": [
+      "bond_lengths",
+      "bond_angles",
+      "internal_steric_clash"
+    ]
+  },
+  "software_observed": "software_environment_observed.json",
+  "checkpoint_configuration": "../00_code/configs/embedded/protein_pocket_filtered.json",
+  "archived_sampling_configuration": "a6b12_sampling_manifest.json",
+  "active_loss_coefficients": {
+    "pos": 1,
+    "atom": 5,
+    "bond": 30,
+    "edge_dist": 0.05,
+    "min_dist": 0.01,
+    "valence": 0.05,
+    "bond_budget": 0.02,
+    "bond_geom": 3,
+    "local_pair": 0.75,
+    "pocket_clash": 5,
+    "boundary": 0.25,
+    "atom_protein": 40,
+    "tail_clash": 32,
+    "protein_sdf": 1
+  },
+  "pos_components": {
+    "center": 4,
+    "structure": 1
+  },
+  "timestep_mixture": {
+    "low_noise_probability": 0.4,
+    "low_noise_range_inclusive": [
+      0,
+      300
+    ],
+    "full_range_inclusive": [
+      0,
+      999
+    ]
+  },
+  "representation_construction": {
+    "deposition": "trilinear",
+    "gaussian_sigma_A": {
+      "coordinate": 0.55,
+      "element_weighted": 0.55,
+      "pharmacophore": 0.75
+    },
+    "convolution": {
+      "mode": "constant",
+      "cval": 0,
+      "truncate": 3
+    },
+    "reconstructed_transform": "log1p(nonnegative_field)/2.3",
+    "cctbx_transform": "log1p(nonnegative_stored_density)",
+    "pharmacophore_atomic_weights": {
+      "Donor": 1,
+      "Acceptor": 1,
+      "PosIonizable": 1,
+      "NegIonizable": 1,
+      "Aromatic": 0.8,
+      "Hydrophobe": 0.6
+    },
+    "overlap": "maximum over feature assignments at each member atom"
+  },
+  "blur_protocol": {
+    "training_sigma_probability_A": {
+      "0": 0.3,
+      "0.35": 0.125,
+      "0.50": 0.125,
+      "0.75": 0.125,
+      "1.00": 0.125,
+      "1.25": 0.05,
+      "1.50": 0.05,
+      "1.75": 0.05,
+      "2.00": 0.05
+    },
+    "inference_sigma_A": 2,
+    "mass_restore": true
+  },
+  "configuration_vs_execution": "Some retained config keys are inactive in the archived implementation. Active loss coefficients above follow the executed loss assembly, with no projection-consistency loss.",
+  "pocket_fusion_gate": {
+    "saved_value": -5,
+    "trainable_during_a6b12": false
+  },
+  "protein_loss_timestep_gate": "full configured weight at every sampled training timestep",
+  "geometry_gate_reduction": "batch-reduced penalty multiplied by mean graph gate",
+  "gaussian_noise": {
+    "center_covariance": "I/N",
+    "structure": "(epsilon_i - mean(epsilon))*sqrt(N/(N-1)) for N>1, zero for N=1"
+  },
+  "verified_checkpoint_marginals": {
+    "atoms": [
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.125
+    ],
+    "bonds": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ]
+  },
+  "additional_training_perturbations": {
+    "clash_biased_probability": 0.55,
+    "clash_biased_timestep_range": [
+      40,
+      420
+    ],
+    "density_shaped_probability": 0.3,
+    "density_shaped_min_timestep": 700
+  }
+}
