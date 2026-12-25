@@ -1,0 +1,42 @@
+{
+  "manuscript_title": "MorphED: Scaffold Hopping Guided by Simulated Electron Density",
+  "artwork_revision": "2026-12-24",
+  "figures": [
+    {
+      "file": "figure_1.png",
+      "manuscript_figure": 1,
+      "bytes": 1745155,
+      "sha256": "297af4e811eecc41066b5d411ec7318258268a207f7976eb63c4bed5d6cb087b"
+    },
+    {
+      "file": "figure_2.png",
+      "manuscript_figure": 2,
+      "bytes": 259820,
+      "sha256": "8322a79cd21eb6e5e65094bf74f1a491301f3f1e353f84fa168c22516ebe83db"
+    },
+    {
+      "file": "figure_3.png",
+      "manuscript_figure": 3,
+      "bytes": 1022383,
+      "sha256": "204acccc261d5204c5e65e893407d61b74f41a006aa5918ce266ca72a01ef746"
+    },
+    {
+      "file": "figure_4.png",
+      "manuscript_figure": 4,
+      "bytes": 1429086,
+      "sha256": "013a9b192b8a2427570b1398e95f34b4f75f036a03dc8f3b01292676f913ea8d"
+    },
+    {
+      "file": "figure_5.png",
+      "manuscript_figure": 5,
+      "bytes": 368611,
+      "sha256": "22761dd75dc033de46bfe0a00a0cace7c8fc22b04b089134745df9b269842700"
+    },
+    {
+      "file": "figure_6.png",
+      "manuscript_figure": 6,
+      "bytes": 117339,
+      "sha256": "53e3de9dd0eb1565dcb283944dfb1671243e4df7535c10668638ac72980e3087"
+    }
+  ]
+}

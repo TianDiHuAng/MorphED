@@ -1,60 +1,109 @@
 # MorphED
 
-MorphED studies scaffold hopping from ligand electron density, with and without binding-pocket information. This review copy pairs the model code with the ASBE-206 results used in the revised manuscript. The benchmark covers 112 ASB-E and 94 DUD-E pockets.
+### Scaffold Hopping Guided by Simulated Electron Density
 
-For a clean installation, see the [environment guide](environment/README.md) and the [data access and supporting information crosswalk](DATA.md). The [test case list](paper/benchmark.csv) preserves the order of all 206 cases.
+MorphED is a molecular diffusion model for replacing a ligand scaffold while preserving its three-dimensional shape and pharmacophore arrangement. A simulated electron-density map of the reference conformer guides the generation of coordinates, atom types, and bonds. The reference heavy-atom count sets the number of atoms. MorphED-Pocket also uses binding-pocket information during denoising and a protein distance field during sampling.
 
-Download the 206-pocket benchmark, archived results and checkpoints from the [review release](https://github.com/TianDiHuAng/MorphED/releases/tag/v0.1.0-review). The [filtered ChEMBL release](https://github.com/TianDiHuAng/MorphED/releases/tag/chembl-filtered-v1) contains the complete pretraining subset.
+This repository accompanies the study *MorphED: Scaffold Hopping Guided by Simulated Electron Density*. It contains the model implementations, checkpoints, processed datasets, generated structures, and measurements used in the manuscript.
 
-## Reproduce the main table
+[Results](#benchmark-results) · [Installation](#installation) · [Data and checkpoints](#data-and-checkpoints) · [Sampling](#sampling) · [Paper figures](paper/README.md)
 
-Use Python 3.10 and run the commands from the repository root. The first check needs only NumPy, pandas and the files in this repository.
+## Method
+
+![Protein-pocket conditioning in MorphED](paper/figures/figure_5.png)
+
+**Protein-pocket conditioning.** Ligand and pocket density encoders provide features to the equivariant denoiser. A fixed scalar gate weights the pocket-density contribution. During sampling, the protein distance field guides clash correction. The main protocol uses 300 denoising steps with molecular graph and geometry correction between predictions. The complete generation framework appears in [Figure 1](paper/README.md#figure-1-generation-framework).
+
+## Benchmark results
+
+ASBE-206 contains 112 ASB-E and 94 DUD-E ligand–pocket pairs. Each protocol has 100 requested attempts per pair, giving 20,600 attempts per protocol. Failed attempts remain in the denominator.
+
+A **scaffold hop** must be valid, connected, pass the bond-length, bond-angle, and intramolecular-clash checks, and have a different nonempty typed Bemis–Murcko scaffold. It must also reach shape Tanimoto ≥ 0.80 and pharmacophore F1 ≥ 0.70 under the same shape-derived rigid alignment. A **topology hop** additionally changes the anonymized ring–linker topology.
+
+![Scaffold-hop yield and distinct alternatives per pocket](paper/figures/figure_2.png)
+
+**Scaffold-hop yield and pocket coverage.** MorphED-Pocket produced 7,437 scaffold hops, including 4,542 topology hops. At least one qualifying scaffold occurred in 187 pockets, and at least ten distinct qualifying scaffolds occurred in 132 pockets. In panel A, points show overall rates and lines show the middle 50% of pocket-specific rates. Panel B counts pockets with at least the indicated number of distinct qualifying products.
+
+| Protocol | Scaffold hops | Yield | Topology hops | Pockets with a scaffold hop |
+| --- | ---: | ---: | ---: | ---: |
+| MorphED-Pocket | 7,437 | 36.10% | 4,542 | 187 |
+| MorphED-Ligand | 6,763 | 32.83% | 4,181 | 185 |
+| MorphED-Blur | 165 | 0.80% | 137 | 43 |
+| ShEPhERD | 405 | 1.97% | 344 | 87 |
+| DiffSMol-SMG | 0 | 0.00% | 0 | 0 |
+| DiffSMol-PMG | 1 | 0.005% | 1 | 1 |
+| PhoreGen-CrossDock | 723 | 3.51% | 658 | 56 |
+| PhoreGen-ZINC | 16 | 0.08% | 16 | 5 |
+| TargetDiff | 0 | 0.00% | 0 | 0 |
+| DiffSBDD | 5 | 0.02% | 5 | 1 |
+
+Each protocol uses its own conditioning inputs, atom-count rule, and sampling procedure. The table compares the resulting protocols at the same attempt budget. The [full summary](summary/expected.csv) also reports shape, pharmacophore agreement, geometry, and molecular properties. The [per-pocket table](paper/per_pocket.csv) gives all 2,060 model–pocket rows.
+
+## Scaffold replacements
+
+![Scaffold changes and spatial correspondence in three selected examples](paper/figures/figure_4.png)
+
+**Selected examples.** MorphED-Pocket generated ring expansion and spiro formation in 2h7l, ring expansion and linker relocation in 6uxy, and replacement of a spirocyclic ether by an acyclic ketone in 2zec. Shape Tanimoto values are 0.943, 0.947, and 0.947. The examples were selected retrospectively for spatial agreement and changes in connectivity. The [figure guide](paper/README.md#figure-4-scaffold-replacements) records the evaluation keys and the donor-label sensitivity of the 2h7l example.
+
+## Installation
+
+The table checks use Python 3.10, NumPy, and pandas. Run these commands from the repository root.
 
 ```sh
-python -m pip install -r summary/requirements.txt
-python -I verify.py summary
+python3.10 -m venv .venv-analysis
+.venv-analysis/bin/python -m pip install -r summary/requirements.txt
+.venv-analysis/bin/python -I verify.py summary
 ```
 
-The check reconstructs both endpoints from stored per-attempt measurements, then compares all 23 summary columns for ten protocols against [the reference table](summary/expected.csv). The same command checks all 2,060 model–pocket rows against [the per-pocket table](paper/per_pocket.csv). The absolute tolerance is 1e-12. Each protocol has 206 pockets and 100 requested attempts per pocket. Failed requests remain in the denominator.
+The check reconstructs both endpoints from the stored per-attempt measurements. It compares all 23 summary fields for ten protocols and all 2,060 model–pocket rows against the manuscript tables, with absolute tolerance 1e-12.
 
-| Manuscript name | Archived identifier | Scaffold hops | Topology hops |
-| --- | --- | ---: | ---: |
-| MorphED-Pocket | protein_pocket_filtered | 7,437 | 4,542 |
-| MorphED-Ligand | ligand_only_clean | 6,763 | 4,181 |
-| MorphED-Blur | ligand_only_blur_sigma_2 | 165 | 137 |
+The [environment guide](environment/README.md) provides hash-locked Linux environments for the full analysis and CPU checkpoint checks. GPU sampling uses the dependencies and model snapshots described in [MODELS.md](MODELS.md).
 
-A scaffold hop must be valid, connected, pass all three geometry checks, meet both thresholds (shape ≥ 0.80 and feature F1 ≥ 0.70), and change the scaffold. A topology hop must also change its anonymized topology. The compact table uses stable integer molecule identifiers to count distinct products. See [summary](summary/README.md) for scope.
+## Data and checkpoints
 
-## Data and saved results
+| Download | Contents |
+| --- | --- |
+| [Benchmark, results, structures, and weights](https://github.com/TianDiHuAng/MorphED/releases/tag/v0.1.0-review) | The final 206 test inputs, per-attempt measurements, generated SDF files, eight checkpoints, and filtered pretraining indices |
+| [Filtered ChEMBL pretraining set](https://github.com/TianDiHuAng/MorphED/releases/tag/chembl-filtered-v1) | 2,609,790 processed samples in 201 independent volumes, split into 2,583,488 training and 26,302 validation samples |
 
-The repository lists the [primary ZIP files](attachments.json), the [filtered ChEMBL volumes](pretraining.json), and the [optional research ZIP files](optional.json) with their SHA-256 digests. Obtain the ZIP files for the checks you want to run. For example, if the results ZIP is in a sibling directory called optional, run the following commands. Add each archive only once to a clean copy. The extractor refuses to overwrite files.
+Save the five ZIP files from the benchmark release in a directory such as `../downloads`. For the complete result checks, install the analysis environment and extract the results archive.
 
 ```sh
-python attachments.py ../optional results
-python attachments.py ../optional results --extract
-python analysis/check_results.py
-python analysis/audit_counts.py
-python analysis/check_docking.py
+python attachments.py ../downloads results --extract
+python -I verify.py results
 ```
 
-| Archive name after MorphED- | Contents | Check after extraction |
-| --- | --- | --- |
-| results | Full per-attempt measurements, mapping, source selection, ablations and docking scores | Three commands above |
-| benchmark + structures | Test arrays and reference structures, generated SDF files | With results, run `python -I verify.py features` |
-| weights | Eight model checkpoints with relocated paths | `python 00_code/check_models.py` |
-| filtered-indices + chembl-filtered-001 through chembl-filtered-201 | Exactly 2,609,790 filtered ChEMBL samples and their train and validation indices | [Data guide](DATA.md) |
-| finetuning-indices + finetuning-01 through finetuning-06 | Split indices and 9,423 processed fine-tuning samples, available separately | [Model and data guide](MODELS.md) |
+**Generated molecules are in `MorphED-structures.zip`.** `MorphED-results.zip` contains the measurement and mapping tables. The main comparison includes 206,000 evaluation slots across ten protocols. All 174,807 valid products have an SDF reference. A further 8,240 slots cover the four representation comparisons, each with ten attempts per pocket. Use `structure_relative` and the zero-based `structure_record_index` to locate a molecule.
 
-For the feature check, install RDKit 2025.9.2 and SciPy 1.15.2 in the analysis environment. Use Python with assertions enabled. This check reads reference and candidate coordinates for the 13,397 eligible MorphED-Pocket attempts, rechecks shape alignment and feature F1, and repeats the donor-label sensitivity analysis. The original rule gives 7,437 hits. Excluding nitrogen donor labels without an attached hydrogen gives 7,641. RDKit reads the nonzero Z coordinates as 3D and warns about the archived 2D header. The supplied coordinates and header are preserved.
+[DATA.md](DATA.md) describes archive contents, extraction, structure linkage, data provenance, and the available checks. The pretraining volumes total 23.75 GB compressed and approximately 598 GB as a tar stream, before filesystem overhead. The manifests record the SHA-256 digests. Fine-tuning inputs are documented separately in the data guide.
 
-## Reading the data
+## Sampling
 
-- The primary key is model, pocket and zero-based evaluation slot. Mapping and docking tables use slash-separated pocket names. The main metric table replaces the slash with an underscore. Use `structure_relative` from the repository root and `structure_record_index` within that SDF. Missing products have no structure link.
-- The mapping covers 206,000 main slots and 8,240 representation slots. The representation comparison uses ten slots per pocket for four arms. The updated-input sampler requests 100 and the analysis uses the first ten.
-- All 174,807 valid main products have structure links. For some historical PhoreGen runs only the saved product ordinal is available. The prior audit recorded 131 ShEPhERD cases with matching connectivity and different isomeric SMILES strings. The stored measurements remain the reference for those cases.
-- The docking check uses 45,100 stored slots for 451 changed model–pocket inputs, including 39,062 finite scores. The coverage file spans 15 historical protocols. The reported comparisons select the ten main protocols from that broader audit. It does not run Vina. Coverage differs by protocol.
-- The released SDF copies omit local paths from metadata. Checksums describe these copies. The test archive omits backups, visualization scripts and density visualizations. The [model guide](MODELS.md) describes weight provenance and the limits of training reproducibility.
+After installing the GPU environment and extracting the benchmark and weights, sample the first benchmark case with a new output directory.
 
-## Reproducibility scope
+```sh
+python 00_code/run_model.py --model protein_pocket_filtered --row 0 --batch-index 0 --out outputs/pocket_row000_batch0
+```
 
-External baseline implementations and checkpoints are outside this repository. The archived comparison records lack exact source revisions for TargetDiff, DiffSBDD, DiffSMol, ShEPhERD and PhoreGen. The checks cover stored results and model loading. They do not establish independent end-to-end training, generation or docking reproducibility.
+MorphED-Pocket produces ten requests per batch. Run batch indices 0–9 with separate output directories for 100 requests. The ligand-only interface requests 100 samples per pocket.
+
+```sh
+python 00_code/run_model.py --model ligand_only_clean --row 0 --out outputs/ligand_row000
+```
+
+[MODELS.md](MODELS.md) specifies checkpoint identities, seed rules, snapshot selection, and the training stages.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `00_code/` | Model snapshots, configurations, preprocessing, training, and sampling entry points |
+| `01_data/` | Ordered benchmark case list and locations for restored data |
+| `02_weights/` | Checkpoint registry and locations for restored weights |
+| `summary/` | Compact per-attempt measurements and main-table reproduction |
+| `analysis/` | Count, docking, dataset, and feature-score checks |
+| `paper/` | Figures, benchmark cases, per-pocket results, and method parameters |
+
+## Reproducibility
+
+Local checks cover the main and per-pocket aggregates, stored docking scores, dataset indices, feature-score sensitivity, and checkpoint loading. Fresh training, GPU generation, and docking runs remain to be independently reproduced. External-baseline records and generated structures are included in the release. Their implementations, checkpoints, and exact source revisions are documented as an outstanding provenance gap in [DATA.md](DATA.md).
