@@ -1,10 +1,12 @@
 # Figures and supporting data
 
-These figures accompany *MorphED: Scaffold Hopping Guided by Simulated Electron Density*. They are copied from the refined manuscript artwork. The [figure manifest](figures/manifest.json) records the SHA-256 digest of each image. The result counts are given in [the summary table](../summary/expected.csv) and [per-pocket table](per_pocket.csv).
+These figures accompany *MorphED: Scaffold Hopping Guided by Simulated Electron Density*. Figures 1 and 5 use the author-supplied native Visio PDF exports received on 25 December 2026. The [figure manifest](figures/manifest.json) records image and source-PDF SHA-256 digests, rendering resolution, and crop coordinates. The result counts are given in [the summary table](../summary/expected.csv) and [per-pocket table](per_pocket.csv).
 
 ## Figure 1. Generation framework
 
 ![MorphED generation framework](figures/figure_1.png)
+
+[Author PDF](figures/figure_1.pdf). The displayed image is a 600-dpi rendering with page margins cropped.
 
 The reference conformer supplies a simulated electron-density map and the heavy-atom count. At each denoising step, MorphED samples the encoded map at the current atom positions and on three surrounding shells. The sampling loop predicts the molecular graph and coordinates, applies graph and geometry correction, and adds noise for the next step.
 
@@ -37,6 +39,8 @@ All three examples use `protein_pocket_filtered` and were selected retrospective
 ## Figure 5. Protein-pocket conditioning
 
 ![Protein-pocket inputs and sampling](figures/figure_5.png)
+
+[Full author PDF](figures/figure_5.pdf). Figure 5 uses the upper pocket-conditioning and sampling panel, rendered at 600 dpi. The full PDF also contains the blur-augmentation panel.
 
 A fixed scalar gate weights pocket-density features during fine-tuning. The protein distance field guides clash correction during sampling. Stepwise protein-clearance projection is disabled in the reported protocol. The embedded configuration and [verified method parameters](verified_method_parameters.json) specify the settings.
 

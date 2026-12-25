@@ -1,12 +1,30 @@
 {
   "manuscript_title": "MorphED: Scaffold Hopping Guided by Simulated Electron Density",
-  "artwork_revision": "2026-12-24",
+  "artwork_revision": "2026-12-25",
   "figures": [
     {
       "file": "figure_1.png",
       "manuscript_figure": 1,
-      "bytes": 1745155,
-      "sha256": "297af4e811eecc41066b5d411ec7318258268a207f7976eb63c4bed5d6cb087b"
+      "bytes": 2395405,
+      "sha256": "eed4d3235f442972fdbc98ca3d33739b4a8d260f2f758e4cd25ba7f81bdc36d8",
+      "pixels": [
+        4615,
+        5833
+      ],
+      "source_pdf": "figure_1.pdf",
+      "source_pdf_sha256": "c3deb322c2fd9b0902453ebe128be9fbd7fcb43a1f58f408d26e20934163b8b0",
+      "source_pdf_bytes": 614558,
+      "source_page": 1,
+      "source_producer": "Microsoft Visio 2024",
+      "render_dpi": 600,
+      "crop_pixels_xyxy": [
+        163,
+        792,
+        4778,
+        6625
+      ],
+      "displayed_content": "Full generation framework",
+      "author_pdf_includes": "Generation framework"
     },
     {
       "file": "figure_2.png",
@@ -29,8 +47,26 @@
     {
       "file": "figure_5.png",
       "manuscript_figure": 5,
-      "bytes": 368611,
-      "sha256": "22761dd75dc033de46bfe0a00a0cace7c8fc22b04b089134745df9b269842700"
+      "bytes": 738796,
+      "sha256": "8828e3f2769cabb5548def5e8e0b80a5b6b894b2acc38dd5fcc9c18a547c624b",
+      "pixels": [
+        4506,
+        1987
+      ],
+      "source_pdf": "figure_5.pdf",
+      "source_pdf_sha256": "10e38f7a2d9ec95d643e98a4fd8b9d90670665dbc246022f8afc4cfd6bd90b67",
+      "source_pdf_bytes": 196394,
+      "source_page": 1,
+      "source_producer": "Microsoft Visio 2024",
+      "render_dpi": 600,
+      "crop_pixels_xyxy": [
+        224,
+        229,
+        4730,
+        2216
+      ],
+      "displayed_content": "Upper pocket-conditioning and sampling panel",
+      "author_pdf_includes": "Upper pocket-conditioning panel and lower blur-augmentation panel"
     },
     {
       "file": "figure_6.png",
