@@ -6,7 +6,7 @@ These figures accompany *MorphED: Scaffold Hopping Guided by Simulated Electron 
 
 ![MorphED generation framework](figures/figure_1.png)
 
-[Author PDF](figures/figure_1.pdf). The displayed image is a 600-dpi rendering with page margins cropped.
+[Author PDF](figures/figure_1.pdf). The displayed image is a 600-dpi rendering with page margins cropped. The author corrected the spelling of “isolated” in the native Figure 1 PDF on 25 December 2026.
 
 The reference conformer supplies a simulated electron-density map and the heavy-atom count. At each denoising step, MorphED samples the encoded map at the current atom positions and on three surrounding shells. The sampling loop predicts the molecular graph and coordinates, applies graph and geometry correction, and adds noise for the next step.
 

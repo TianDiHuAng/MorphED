@@ -5,14 +5,14 @@
     {
       "file": "figure_1.png",
       "manuscript_figure": 1,
-      "bytes": 2395405,
-      "sha256": "eed4d3235f442972fdbc98ca3d33739b4a8d260f2f758e4cd25ba7f81bdc36d8",
+      "bytes": 2395287,
+      "sha256": "76d33af74a51c2908565b317b3eb42cd90694032c67dbb049e88d2a021f5172b",
       "pixels": [
         4615,
         5833
       ],
       "source_pdf": "figure_1.pdf",
-      "source_pdf_sha256": "c3deb322c2fd9b0902453ebe128be9fbd7fcb43a1f58f408d26e20934163b8b0",
+      "source_pdf_sha256": "089d5d644f31fe93d6a24e9906b9b55d3a84a1d1f1e6c35753ccb11f61bf1584",
       "source_pdf_bytes": 614558,
       "source_page": 1,
       "source_producer": "Microsoft Visio 2024",
@@ -24,7 +24,8 @@
         6625
       ],
       "displayed_content": "Full generation framework",
-      "author_pdf_includes": "Generation framework"
+      "author_pdf_includes": "Generation framework",
+      "author_correction": "Author corrected ioslated to isolated in the native PDF on 25 December 2026"
     },
     {
       "file": "figure_2.png",
