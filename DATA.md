@@ -2,7 +2,7 @@
 
 ## Downloads
 
-The [benchmark release](https://github.com/TianDiHuAng/MorphED/releases/tag/v0.1.0-review) contains five ZIP files and a checksum list.
+The [benchmark release](https://github.com/TianDiHuAng/MorphED/releases/tag/v0.1.0-review) contains the five benchmark, result, structure, weight, and index ZIP files with their checksum list, plus `MorphED-SI-data.zip` and its dedicated checksum list for the detailed Supporting Information tables, audits, examples, and docking protocol files.
 
 | File | Contents | Verification group |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ The [benchmark release](https://github.com/TianDiHuAng/MorphED/releases/tag/v0.1
 | `MorphED-results.zip` | Per-attempt measurements, attempt-to-structure mapping, source selection, representation results, and stored docking scores | `results` |
 | `MorphED-structures.zip` | Generated SDF files for the main comparison and representation study | `features`, together with benchmark and results |
 | `MorphED-weights.zip` | Eight relocated model checkpoints | `weights` |
+| `MorphED-SI-data.zip` | Detailed SI candidate and pocket summaries, shortlists, audit tables and scripts, examples, model manifests, and docking coverage and protocol | `supporting-data/` |
 | `MorphED-filtered-indices.zip` | Filtered pretraining index and train/validation membership | `pretraining` |
 
 The [filtered ChEMBL release](https://github.com/TianDiHuAng/MorphED/releases/tag/chembl-filtered-v1) contains 201 independent `tar.zst` volumes and their checksum list. [attachments.json](attachments.json), [optional.json](optional.json), and [pretraining.json](pretraining.json) record the archive sizes and SHA-256 digests. The [pocket fine-tuning release](https://github.com/TianDiHuAng/MorphED/releases/tag/finetuning-data-v1) contains six data ZIP files, an index ZIP file, and a checksum list. Their sizes and digests are recorded in `optional.json`.

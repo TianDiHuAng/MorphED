@@ -68,10 +68,11 @@ The [environment guide](environment/README.md) provides hash-locked Linux enviro
 | Download | Contents |
 | --- | --- |
 | [Benchmark, results, structures, and weights](https://github.com/TianDiHuAng/MorphED/releases/tag/v0.1.0-review) | The final 206 test inputs, per-attempt measurements, generated SDF files, eight checkpoints, and filtered pretraining indices |
+| [Supporting Information data](https://github.com/TianDiHuAng/MorphED/releases/download/v0.1.0-review/MorphED-SI-data.zip) | Detailed candidate and pocket tables, shortlists, analysis scripts, examples, and docking protocol files |
 | [Filtered ChEMBL pretraining set](https://github.com/TianDiHuAng/MorphED/releases/tag/chembl-filtered-v1) | 2,609,790 processed samples in 201 independent volumes, split into 2,583,488 training and 26,302 validation samples |
 | [Pocket fine-tuning set](https://github.com/TianDiHuAng/MorphED/releases/tag/finetuning-data-v1) | 8,390 training and 1,033 validation complexes, with split indices, in seven ZIP files |
 
-Save the five ZIP files from the benchmark release in a directory such as `../downloads`. For the complete result checks, install the analysis environment and extract the results archive.
+Save the five core ZIP files from the benchmark release in a directory such as `../downloads`. The separate `MorphED-SI-data.zip` contains the detailed tables cited in the Supporting Information. For the complete result checks, install the analysis environment and extract the results archive.
 
 ```sh
 python attachments.py ../downloads results --extract

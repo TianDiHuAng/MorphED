@@ -68,5 +68,12 @@
     "files": 2,
     "uncompressed_bytes": 188407,
     "sha256": "9d7034f630a17c9ad07b3156217342598733ec5fa084bbb9f8aaf71e5882e329"
+  },
+  {
+    "name": "MorphED-SI-data.zip",
+    "sha256": "48b07f505f3ceca0c0ca13dd93b663c3a6e4e2cb9872d5293535abbd3b8888eb",
+    "bytes": 2143279,
+    "files": 30,
+    "uncompressed_bytes": 17686096
   }
 ]
