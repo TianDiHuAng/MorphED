@@ -1,5 +1,6 @@
 """Verify independent ChEMBL tar.zst volumes, and optionally restore their sample directories."""
 import argparse
+import fcntl
 import hashlib
 import json
 import os
@@ -20,6 +21,27 @@ def verify_one(path, item):
         raise ValueError(f'Unexpected size or checksum for {path}')
 
 
+def directory_matches(saved, staged):
+    if not saved.is_dir() or saved.is_symlink():
+        return False
+    expected = {p.relative_to(staged): p for p in staged.rglob('*')}
+    actual = {p.relative_to(saved): p for p in saved.rglob('*')}
+    if expected.keys() != actual.keys():
+        return False
+    for name, source in expected.items():
+        target = actual[name]
+        if target.is_symlink() or source.is_dir() != target.is_dir():
+            return False
+        if source.is_file():
+            if not target.is_file() or target.stat().st_size != source.stat().st_size:
+                return False
+            with source.open('rb') as left, target.open('rb') as right:
+                for chunk in iter(lambda: left.read(1024 * 1024), b''):
+                    if right.read(len(chunk)) != chunk:
+                        return False
+    return True
+
+
 def extract_one(path, item, destination):
     # Each verified tar contains only regular files and intra-volume hard links.
     # Stage in the destination filesystem to avoid copying the density arrays twice.
@@ -34,11 +56,16 @@ def extract_one(path, item, destination):
         dirs = sorted(staged.iterdir())
         if len(dirs) != item['samples'] or any(not f.is_dir() or f.is_symlink() for f in dirs):
             raise ValueError(f'Unexpected directory contents in {path}')
+        existing = set()
         for f in dirs:
-            if os.path.lexists(destination / f.name):
-                raise FileExistsError(destination / f.name)
+            target = destination / f.name
+            if os.path.lexists(target):
+                if not directory_matches(target, f):
+                    raise FileExistsError(f'Existing sample differs from archive: {target}')
+                existing.add(f.name)
         for f in dirs:
-            f.rename(destination / f.name)
+            if f.name not in existing:
+                f.rename(destination / f.name)
 
 
 def main():
@@ -65,7 +92,9 @@ def main():
         path = args.directory.resolve() / item['name']
         verify_one(path, item)
         if args.extract:
-            extract_one(path, item, dest)
+            with (ROOT / '.morphed-extract.lock').open('a') as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                extract_one(path, item, dest)
         count += item['samples']
         print(f'PASS  {item["name"]}  {item["samples"]} records', flush=True)
     print(f'{"Restored" if args.extract else "Verified"} {count:,} of {records["selected"]:,} filtered ChEMBL rows.')

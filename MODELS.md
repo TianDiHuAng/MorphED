@@ -4,11 +4,11 @@ For a CPU-only load test, see the [isolated environment guide](environment/READM
 
 ## Environment
 
-The archived model environment used Linux, Python 3.10, PyTorch 2.6.0 with CUDA 12.4 and PyTorch Geometric 2.6.1. The two requirement files in `00_code` record the versions used locally. For the model environment, install the matching PyTorch and PyG builds before the analysis packages. CUDA-specific wheels may require a separate package index. The ChEMBL density preprocessing script additionally imports cctbx and iotbx. These tools are unnecessary for the score checks. The dependency files have not been tested as a fresh installation on another machine.
+The archived model environment used Linux, Python 3.10, PyTorch 2.6.0 with CUDA 12.4 and PyTorch Geometric 2.6.1. The two requirement files in `00_code` record the versions used locally. The [CUDA installation commands](environment/README.md#cuda-training-and-sampling) use the official PyTorch and PyG wheel sources. The ChEMBL density preprocessing script additionally imports `cctbx`, `iotbx`, and `mmtbx`. The released density arrays can be used directly for training and sampling. The CUDA dependency profile remains to be tested as a fresh installation on another machine.
 
 ## Checkpoints
 
-Extract the benchmark and weights into a clean copy. If one archive is already present, extract only the other.
+Extract the benchmark and weights. Repeating the commands checks and reuses byte-identical files.
 
 ```sh
 python attachments.py ../downloads benchmark --extract
@@ -29,11 +29,11 @@ python 00_code/run_model.py --model ligand_only_clean --row 0 --out new_clean_ro
 python 00_code/run_model.py --model protein_pocket_filtered --row 0 --batch-index 0 --out new_pocket_row000_batch0
 ```
 
-MorphED-Pocket uses 10 batches of 10 requests per pocket. Use batch indices 0 through 9 for the full set. The seed is 42 + 300000007 × batch index + 1000003 × zero-based row. The ligand-only variants request 100 samples. The benchmark combined previously saved products for unchanged inputs with new runs on changed inputs. Consult the source-selection table to distinguish them. Local checks covered the launcher and the three underlying command-line interfaces. GPU generation remains to be independently reproduced.
+MorphED-Pocket uses 10 batches of 10 requests per pocket. Use batch indices 0 through 9 for the full set. The seed is 42 + 300000007 × batch index + 1000003 × zero-based row. The ligand-only variants request 100 samples. The benchmark combined previously saved products for unchanged inputs with new runs on changed inputs. Consult the source-selection table to distinguish them. CPU smoke tests exercised the launcher for one benchmark case in each implementation. The ligand-only test used one request and all 300 denoising steps. The pocket and representation tests each used one request and two steps to check input loading and output writing. Full-budget GPU generation remains to be independently reproduced.
 
 ## Training inputs
 
-The primary pretraining volumes contain exactly 2,609,790 processed ChEMBL samples, split into 2,583,488 training and 26,302 validation rows. The seven fine-tuning archives retained locally contain 8,390 training and 1,033 validation samples. Their names and digests are listed in `optional.json`. These files have yet to be deposited in the GitHub releases. The fine-tuning commands below require those archives. Restore the ChEMBL volumes following [DATA.md](DATA.md), then prepare the lists for the stages you need.
+The primary pretraining volumes contain exactly 2,609,790 processed ChEMBL samples, split into 2,583,488 training and 26,302 validation rows. The seven [fine-tuning archives](https://github.com/TianDiHuAng/MorphED/releases/tag/finetuning-data-v1) contain 8,390 training and 1,033 validation samples. Their names and digests are listed in `optional.json`. Download these archives before running the fine-tuning commands below. Restore the ChEMBL volumes following [DATA.md](DATA.md), then prepare the lists for the stages you need.
 
 ```sh
 python attachments.py ../downloads filtered-indices --extract
@@ -50,4 +50,4 @@ PYTHONPATH=00_code/snapshots/pocket_finetuning/src python 00_code/snapshots/pock
 PYTHONPATH=00_code/snapshots/pocket_finetuning/src python 00_code/snapshots/pocket_finetuning/scripts/train.py --config runtime-finetuning/protein_pocket_filtered.json --resume new_stage_a/clean_filtered_6a_stage_a/checkpoints/ckpt_best.pt --out new_stage_b
 ```
 
-The dataset-list and configuration preparation was checked against local inputs. Independent training runs remain to be completed.
+Dataset lists and runtime configurations were checked against the released inputs. CPU smoke tests completed forward and backward passes, validation, and checkpoint saving through the training entry points. They used one training and one validation sample for pretraining, and two of each for the pocket stages, over one epoch. The fine-tuning tests loaded the supplied predecessor checkpoints with the recorded resume settings. Full training runs remain to be independently reproduced.

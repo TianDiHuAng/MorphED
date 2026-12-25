@@ -13,7 +13,7 @@ python3.10 -m venv .venv-analysis
 
 For a minimal summary-only installation use `summary/requirements.txt` instead. This smaller file pins the two direct dependencies. The analysis lock also includes RDKit, SciPy and all their Python dependencies.
 
-Save the release ZIP files in a directory such as `../downloads`. The [data guide](../DATA.md) lists the required files for each check. Extract each archive only once. The helper checks SHA-256 and refuses to overwrite existing files. The summary check above works before any extraction.
+Save the release ZIP files in a directory such as `../downloads`. The [data guide](../DATA.md) lists the required files for each check. The helper checks SHA-256, reuses byte-identical files, and restores missing files on a retry. A differing existing file stops extraction before new files are written. The summary check above works before any extraction.
 
 ```sh
 PY=.venv-analysis/bin/python
@@ -27,7 +27,7 @@ PY=.venv-analysis/bin/python
 "$PY" -I verify.py pretraining
 ```
 
-The features check aligns 13,397 stored eligible candidates and verifies the original scores, donor sensitivity counts and pocket summaries. The runner counts repeated RDKit 2D-header warnings and passes through other diagnostics. The separate `training` group checks pretraining and fine-tuning inputs when both processed datasets are available. Fine-tuning volumes are retained locally, as described in the data guide.
+The features check aligns 13,397 stored eligible candidates and verifies the original scores, donor sensitivity counts and pocket summaries. The runner counts repeated RDKit 2D-header warnings and passes through other diagnostics. The separate `training` group checks pretraining and fine-tuning inputs when both processed datasets are available. The [fine-tuning release](https://github.com/TianDiHuAng/MorphED/releases/tag/finetuning-data-v1) provides the processed complexes and split indices.
 
 ## CPU checkpoint inspection
 
@@ -44,6 +44,24 @@ PY=.venv-cpu/bin/python
 ```
 
 The [model guide](../MODELS.md) explains which keys are expected in each checkpoint. The CPU check loads model and EMA states. CUDA training and sampling use separate dependencies in `00_code/requirements-model.txt` and `00_code/requirements-analysis.txt`. The CUDA environment remains to be checked on an independent installation.
+
+## CUDA training and sampling
+
+The archived CUDA profile targets Python 3.10, PyTorch 2.6.0 with CUDA 12.4, and PyG 2.6.1. Install PyTorch from its CUDA 12.4 index, then install the matching PyG extension wheels and analysis packages. The host needs a compatible NVIDIA driver.
+
+```sh
+python3.10 -m venv .venv-cuda
+PY=.venv-cuda/bin/python
+"$PY" -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+"$PY" -m pip install --only-binary=:all: -r 00_code/requirements-model.txt -f https://data.pyg.org/whl/torch-2.6.0+cu124.html
+"$PY" -m pip install -r 00_code/requirements-analysis.txt
+"$PY" -m pip check
+"$PY" -c 'import torch, torch_geometric, torch_cluster, torch_scatter, torch_sparse; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())'
+```
+
+The wheel-source syntax follows the official installation guides. This CUDA profile remains to be tested on an independent installation. [PyTorch previous versions](https://pytorch.org/get-started/previous-versions/), [PyG installation](https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html).
+
+Rebuilding simulated densities from molecular files additionally requires a CCTBX environment with importable `cctbx`, `iotbx`, and `mmtbx`. The retained environment record lacks an exact CCTBX version. The released arrays preserve the inputs used for the reported experiments.
 
 ## Interpreting a pass
 

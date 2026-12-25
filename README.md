@@ -69,6 +69,7 @@ The [environment guide](environment/README.md) provides hash-locked Linux enviro
 | --- | --- |
 | [Benchmark, results, structures, and weights](https://github.com/TianDiHuAng/MorphED/releases/tag/v0.1.0-review) | The final 206 test inputs, per-attempt measurements, generated SDF files, eight checkpoints, and filtered pretraining indices |
 | [Filtered ChEMBL pretraining set](https://github.com/TianDiHuAng/MorphED/releases/tag/chembl-filtered-v1) | 2,609,790 processed samples in 201 independent volumes, split into 2,583,488 training and 26,302 validation samples |
+| [Pocket fine-tuning set](https://github.com/TianDiHuAng/MorphED/releases/tag/finetuning-data-v1) | 8,390 training and 1,033 validation complexes, with split indices, in seven ZIP files |
 
 Save the five ZIP files from the benchmark release in a directory such as `../downloads`. For the complete result checks, install the analysis environment and extract the results archive.
 
@@ -79,7 +80,7 @@ python -I verify.py results
 
 **Generated molecules are in `MorphED-structures.zip`.** `MorphED-results.zip` contains the measurement and mapping tables. The main comparison includes 206,000 evaluation slots across ten protocols. All 174,807 valid products have an SDF reference. A further 8,240 slots cover the four representation comparisons, each with ten attempts per pocket. Use `structure_relative` and the zero-based `structure_record_index` to locate a molecule.
 
-[DATA.md](DATA.md) describes archive contents, extraction, structure linkage, data provenance, and the available checks. The pretraining volumes total 23.75 GB compressed and approximately 598 GB as a tar stream, before filesystem overhead. The manifests record the SHA-256 digests. Fine-tuning inputs are documented separately in the data guide.
+[DATA.md](DATA.md) describes archive contents, extraction, structure linkage, data provenance, and the available checks. The pretraining volumes total 23.75 GB compressed and approximately 598 GB as a tar stream, before filesystem overhead. The manifests record the SHA-256 digests. The fine-tuning release provides the processed complexes and split indices used for the pocket stages.
 
 ## Sampling
 
@@ -110,4 +111,4 @@ python 00_code/run_model.py --model ligand_only_clean --row 0 --out outputs/liga
 
 ## Reproducibility
 
-Local checks cover the main and per-pocket aggregates, stored docking scores, dataset indices, feature-score sensitivity, and checkpoint loading. Fresh training, GPU generation, and docking runs remain to be independently reproduced. External-baseline records and generated structures are included in the release. Their implementations, checkpoints, and exact source revisions are documented as an outstanding provenance gap in [DATA.md](DATA.md).
+Local checks cover the main and per-pocket aggregates, stored docking scores, dataset indices, feature-score sensitivity, and checkpoint loading. CPU smoke tests also cover the three sampling interfaces and the pretraining, Stage A, and Stage B training entry points. Their scope is recorded in [MODELS.md](MODELS.md). Fresh training, GPU generation, and docking runs remain to be independently reproduced. External-baseline records and generated structures are included in the release. Their implementations, checkpoints, and exact source revisions are documented as an outstanding provenance gap in [DATA.md](DATA.md).

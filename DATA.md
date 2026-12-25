@@ -12,9 +12,9 @@ The [benchmark release](https://github.com/TianDiHuAng/MorphED/releases/tag/v0.1
 | `MorphED-weights.zip` | Eight relocated model checkpoints | `weights` |
 | `MorphED-filtered-indices.zip` | Filtered pretraining index and train/validation membership | `pretraining` |
 
-The [filtered ChEMBL release](https://github.com/TianDiHuAng/MorphED/releases/tag/chembl-filtered-v1) contains 201 independent `tar.zst` volumes and their checksum list. [attachments.json](attachments.json), [optional.json](optional.json), and [pretraining.json](pretraining.json) record the archive sizes and SHA-256 digests. The `optional.json` inventory also lists seven fine-tuning archives retained with the local research collection. Those seven files have yet to be deposited in the GitHub releases.
+The [filtered ChEMBL release](https://github.com/TianDiHuAng/MorphED/releases/tag/chembl-filtered-v1) contains 201 independent `tar.zst` volumes and their checksum list. [attachments.json](attachments.json), [optional.json](optional.json), and [pretraining.json](pretraining.json) record the archive sizes and SHA-256 digests. The [pocket fine-tuning release](https://github.com/TianDiHuAng/MorphED/releases/tag/finetuning-data-v1) contains six data ZIP files, an index ZIP file, and a checksum list. Their sizes and digests are recorded in `optional.json`.
 
-Save downloaded archives in one directory, such as `../downloads`. Run commands from the repository root. Extract each archive once into a clean copy. The helper verifies its size and SHA-256 digest before extraction and requires unused destination paths.
+Save downloaded archives in one directory, such as `../downloads`. Run commands from the repository root. The helper verifies archive sizes, SHA-256 digests, and destination paths before extraction. A repeated extraction compares existing files byte for byte and restores missing files. A conflicting file stops the command before it writes new files. Concurrent extractions share a repository lock.
 
 ```sh
 python attachments.py ../downloads results --extract
@@ -49,7 +49,7 @@ python analysis/check_data.py pretraining --chembl-root 01_data/chembl
 python 00_code/prepare_runtime.py --stage pretraining --out runtime-pretraining
 ```
 
-The `--parts` option verifies or extracts selected independent volumes. To reuse an existing processed dataset, pass its location with `--chembl-root` to the data checker and runtime preparation script. The complete file-presence check performs millions of lookups. `--sample 2048` selects an evenly spaced subset for a spot check.
+The `--parts` option verifies or extracts selected independent volumes. Repeating a volume restores missing sample directories and checks existing directories byte for byte. It stops on a differing sample directory. Each volume is staged on the destination filesystem before sample directories are moved into place. To reuse an existing processed dataset, pass its location with `--chembl-root` to the data checker and runtime preparation script. The complete file-presence check performs millions of lookups. `--sample 2048` selects an evenly spaced subset for a spot check.
 
 ## Generated structures and evaluation keys
 
@@ -69,7 +69,7 @@ MorphED-Pocket has 6,100 requests across 61 changed-input pockets in this dockin
 
 ## Fine-tuning data and external baselines
 
-The local fine-tuning collection contains 8,390 training and 1,033 validation complexes. Its seven archive names and digests are retained in [optional.json](optional.json) for provenance. The commands in [MODELS.md](MODELS.md#training-inputs) require those local archives. The exact upstream release identifier for this processed collection remains unresolved in the retained records.
+The fine-tuning collection contains 8,390 training and 1,033 validation complexes with disjoint processed sample directories. Download all seven ZIP files from the [pocket fine-tuning release](https://github.com/TianDiHuAng/MorphED/releases/tag/finetuning-data-v1). [optional.json](optional.json) records their archive names, sizes, and digests. [MODELS.md](MODELS.md#training-inputs) gives the restoration and runtime-preparation commands. The exact upstream release identifier for this processed collection remains unresolved in the retained records.
 
 The benchmark release includes the evaluated external-baseline structures and measurements. The retained records lack exact source revisions for TargetDiff, DiffSBDD, DiffSMol, ShEPhERD, and PhoreGen. Independent reruns require those implementations, checkpoint identities, and protocol settings to be established.
 
