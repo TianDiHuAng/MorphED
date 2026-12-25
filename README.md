@@ -10,9 +10,13 @@ This repository accompanies the study *MorphED: Scaffold Hopping Guided by Simul
 
 ## Method
 
+![MorphED generation framework](paper/figures/figure_1.png)
+
+**Generation framework.** The reference conformer supplies a fixed simulated electron-density map and the heavy-atom count. At each denoising step, MorphED samples the encoded map at the current atom positions and on three surrounding shells to predict coordinates, atom types, and bonds. Sampling proceeds through prediction, molecular graph and geometry correction, and perturbation over 300 steps.
+
 ![Protein-pocket conditioning in MorphED](paper/figures/figure_5.png)
 
-**Protein-pocket conditioning.** Ligand and pocket density encoders provide features to the equivariant denoiser. A fixed scalar gate weights the pocket-density contribution. During sampling, the protein distance field guides clash correction. The main protocol uses 300 denoising steps with molecular graph and geometry correction between predictions. The complete generation framework appears in [Figure 1](paper/README.md#figure-1-generation-framework).
+**Protein-pocket conditioning.** Ligand and pocket density encoders provide features to the equivariant denoiser. A fixed scalar gate weights the pocket-density contribution. During sampling, the protein distance field guides clash correction.
 
 ## Benchmark results
 
