@@ -1,79 +1,57 @@
 {
-  "manuscript_title": "MorphED: Scaffold Hopping Guided by Simulated Electron Density",
-  "artwork_revision": "2026-12-25",
-  "figures": [
-    {
-      "file": "figure_1.png",
-      "manuscript_figure": 1,
-      "bytes": 2395287,
-      "sha256": "76d33af74a51c2908565b317b3eb42cd90694032c67dbb049e88d2a021f5172b",
-      "pixels": [
-        4615,
-        5833
-      ],
-      "source_pdf": "figure_1.pdf",
-      "source_pdf_sha256": "089d5d644f31fe93d6a24e9906b9b55d3a84a1d1f1e6c35753ccb11f61bf1584",
-      "source_pdf_bytes": 614558,
-      "source_page": 1,
-      "source_producer": "Microsoft Visio 2024",
-      "render_dpi": 600,
-      "crop_pixels_xyxy": [
-        163,
-        792,
-        4778,
-        6625
-      ],
-      "displayed_content": "Full generation framework",
-      "author_pdf_includes": "Generation framework",
-      "author_correction": "Author corrected ioslated to isolated in the native PDF on 25 December 2026"
+  "manuscript_version": "MorphED V3 (JCIM submission)",
+  "figures": {
+    "figure_1.pdf": {
+      "bytes": 2934925,
+      "sha256": "d98a04a7f26f4e28f808cd2c52f75df208efbab79faaa0d353a695a91a827fa2"
     },
-    {
-      "file": "figure_2.png",
-      "manuscript_figure": 2,
-      "bytes": 259820,
-      "sha256": "8322a79cd21eb6e5e65094bf74f1a491301f3f1e353f84fa168c22516ebe83db"
+    "figure_1.png": {
+      "bytes": 2933927,
+      "sha256": "ca8e0dd1f15e5287d1d09ebac00cbe2217a432b802120781e076ddc2f43d75ca"
     },
-    {
-      "file": "figure_3.png",
-      "manuscript_figure": 3,
-      "bytes": 1022383,
-      "sha256": "204acccc261d5204c5e65e893407d61b74f41a006aa5918ce266ca72a01ef746"
+    "figure_2.png": {
+      "bytes": 623579,
+      "sha256": "79a629c4c029ebc9a741d6601a004a8b3b25b2b2b4b2745b5cee57bdf06b097e"
     },
-    {
-      "file": "figure_4.png",
-      "manuscript_figure": 4,
-      "bytes": 1429086,
-      "sha256": "013a9b192b8a2427570b1398e95f34b4f75f036a03dc8f3b01292676f913ea8d"
+    "figure_3.png": {
+      "bytes": 1601271,
+      "sha256": "69046cea4b1e0c0b45971895c79a7edb1e86a46db97c9d7440d0aa75fad29a74"
     },
-    {
-      "file": "figure_5.png",
-      "manuscript_figure": 5,
-      "bytes": 738796,
-      "sha256": "8828e3f2769cabb5548def5e8e0b80a5b6b894b2acc38dd5fcc9c18a547c624b",
-      "pixels": [
-        4506,
-        1987
-      ],
-      "source_pdf": "figure_5.pdf",
-      "source_pdf_sha256": "10e38f7a2d9ec95d643e98a4fd8b9d90670665dbc246022f8afc4cfd6bd90b67",
-      "source_pdf_bytes": 196394,
-      "source_page": 1,
-      "source_producer": "Microsoft Visio 2024",
-      "render_dpi": 600,
-      "crop_pixels_xyxy": [
-        224,
-        229,
-        4730,
-        2216
-      ],
-      "displayed_content": "Upper pocket-conditioning and sampling panel",
-      "author_pdf_includes": "Upper pocket-conditioning panel and lower blur-augmentation panel"
+    "figure_4.png": {
+      "bytes": 2544154,
+      "sha256": "dff89011d82a42e4f86922df8ee3e1605d09144c3dcb0c377a1bc6ab9050c0ec"
     },
-    {
-      "file": "figure_6.png",
-      "manuscript_figure": 6,
-      "bytes": 117339,
-      "sha256": "53e3de9dd0eb1565dcb283944dfb1671243e4df7535c10668638ac72980e3087"
+    "figure_5.png": {
+      "bytes": 892200,
+      "sha256": "cb6dc8c6fffc7ff3ed63b80f940c874f8d982b968b371d3e9cdae3f5003baaca"
+    },
+    "figure_6.png": {
+      "bytes": 692321,
+      "sha256": "07af01c243f5578abc17f68bfeef42766cc492a03e421b45d5dcc754bf6e91c2"
+    },
+    "figure_7.png": {
+      "bytes": 906109,
+      "sha256": "49f679d94dbfaab2f006c01641efff41c60164245b2e91e742cf2e033d99f27f"
+    },
+    "figure_s1.png": {
+      "bytes": 556923,
+      "sha256": "55e509ca251e09f512f5d2f2086e9bead1f7548277daa0a971a9446bcc5c0e85"
+    },
+    "figure_s2.png": {
+      "bytes": 1228581,
+      "sha256": "48c805ab8910c2285cc35fb0b8d1295fa470871daa7b493ff8ca02fd6301cfe6"
+    },
+    "figure_s3.png": {
+      "bytes": 726065,
+      "sha256": "b2e5d787b478d8110473008872b49e9fb311cdbebea4e57445b103bf47bac6de"
+    },
+    "figure_s4.png": {
+      "bytes": 263953,
+      "sha256": "48af158310eb56b88a7ed3f91db968452d7a4cab3571e70223974df4ad44f9d6"
+    },
+    "toc_graphic.png": {
+      "bytes": 268087,
+      "sha256": "1ff28dac371ebb5f5f8dd15c463dbdcc990eccc32fabbbd0d21f43f6fc3aef0d"
     }
-  ]
+  }
 }
