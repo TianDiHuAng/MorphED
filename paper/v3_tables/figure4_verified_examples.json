@@ -1,0 +1,47 @@
+[
+  {
+    "pocket": "2h7l_pocket_1",
+    "attempt": 45,
+    "shape": 0.9253,
+    "phore_f1": 1.0,
+    "matched_features": 7,
+    "ref_features": 7,
+    "gen_features": 7,
+    "vina": -8.75,
+    "gt_vina": -8.71,
+    "qed": 0.841,
+    "sa": 3.46,
+    "all19": true,
+    "smiles": "O=C1C[C@H](C(=O)Nc2cccc(Br)c2)CC2(CCCCC2)N1"
+  },
+  {
+    "pocket": "3nxo_pocket_0",
+    "attempt": 90,
+    "shape": 0.958,
+    "phore_f1": 0.9286,
+    "matched_features": 13,
+    "ref_features": 14,
+    "gen_features": 14,
+    "vina": -9.34,
+    "gt_vina": -9.17,
+    "qed": 0.765,
+    "sa": 3.04,
+    "all19": true,
+    "smiles": "COc1ccccc1[C@H](c1cnc2nc(N)nc(N)c2c1)C(C)C"
+  },
+  {
+    "pocket": "2zec_pocket_0",
+    "attempt": 92,
+    "shape": 0.9379,
+    "phore_f1": 1.0,
+    "matched_features": 13,
+    "ref_features": 13,
+    "gen_features": 13,
+    "vina": -8.23,
+    "gt_vina": -9.25,
+    "qed": 0.666,
+    "sa": 2.09,
+    "all19": true,
+    "smiles": "NCc1cccc(C(=O)C2CCN(C(=O)/C=C/c3ccccc3)CC2)c1"
+  }
+]

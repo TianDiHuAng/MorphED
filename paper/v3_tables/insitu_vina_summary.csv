@@ -1,0 +1,11 @@
+model,scored,pockets,score_only_median,score_only_mean_clipped,score_only_neg_pct,minimize_pocket_mean,minimize_median,min_rmsd_median,min_rmsd_le2_pct
+Native Reference,206,206,-8.25,-8.05,98.1,-8.91,-8.94,0.326,100.0
+MorphED-Pocket,2039,206,-6.67,-6.51,97.2,-7.96,-7.97,0.513,99.4
+MorphED-Ligand,2034,206,-5.82,-5.38,94.1,-7.84,-7.99,0.603,98.6
+ShEPhERD,1889,205,-4.91,-4.4,91.7,-7.19,-7.35,0.622,97.5
+DiffSMol-SMG,1968,206,5.41,8.18,19.8,-1.24,-3.19,1.161,80.5
+DiffSMol-PMG,1956,205,-6.98,-7.01,100.0,-7.38,-7.27,0.258,99.2
+PhoreGen-CrossDock,1315,162,-6.55,-4.71,92.8,-5.94,-7.59,0.454,97.1
+PhoreGen-ZINC,796,121,7.41,17.25,32.5,6.51,-3.75,1.426,65.1
+TargetDiff,1590,205,-6.01,-5.95,98.6,-6.04,-6.14,0.311,97.6
+DiffSBDD,1528,204,-5.52,-2.66,86.5,-4.82,-6.27,0.449,95.2

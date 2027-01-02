@@ -1,0 +1,10 @@
+model,scored_pockets,n_heavy_mean,n_heavy_sd,vina_mean,le_mean
+MorphED-Pocket,206,28.3,7.06,-9.26,0.342
+MorphED-Ligand,206,28.3,7.06,-9.09,0.336
+ShEPhERD,204,27.02,6.31,-8.69,0.336
+DiffSMol-SMG,206,27.79,7.05,-7.19,0.276
+DiffSMol-PMG,205,27.93,6.99,-8.19,0.308
+PhoreGen-CrossDock,193,27.41,6.74,-8.47,0.327
+PhoreGen-ZINC,154,29.95,8.16,-7.87,0.284
+TargetDiff,206,25.49,5.12,-7.11,0.299
+DiffSBDD,206,26.93,5.33,-7.44,0.298

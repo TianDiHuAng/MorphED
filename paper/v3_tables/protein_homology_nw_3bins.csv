@@ -1,0 +1,4 @@
+stratum,pockets,hit_pockets,hops_pct,topo_pct,geom3_pct,min_prot_pct,all19_pct,vina_mean
+<40% (low / unrelated),119,113,37.39,22.93,85.91,98.31,82.22,-9.21
+40–60% (moderate),79,71,36.57,23.1,83.7,94.57,77.82,-9.34
+≥60% (homologous),8,7,51.75,29.38,90.12,97.0,85.0,-9.28

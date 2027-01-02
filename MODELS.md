@@ -1,53 +1,76 @@
-# Model and data guide
+# Model and training guide
 
-For a CPU-only load test, see the [isolated environment guide](environment/README.md). The [data guide](DATA.md) lists the release attachments and dataset checks.
+For an isolated analysis environment, see [environment/README.md](environment/README.md). For archive downloads and SHA-256 verification, see [DATA.md](DATA.md).
 
 ## Environment
 
-The archived model environment used Linux, Python 3.10, PyTorch 2.6.0 with CUDA 12.4 and PyTorch Geometric 2.6.1. The two requirement files in `00_code` record the versions used locally. The [CUDA installation commands](environment/README.md#cuda-training-and-sampling) use the official PyTorch and PyG wheel sources. The ChEMBL density preprocessing script additionally imports `cctbx`, `iotbx`, and `mmtbx`. The released density arrays can be used directly for training and sampling. The CUDA dependency profile remains to be tested as a fresh installation on another machine.
+Model training and GPU sampling used Linux, Python 3.10, PyTorch 2.6.0 (CUDA 12.4), PyTorch Geometric 2.6.1, RDKit 2025.9.2, PoseBusters 0.6.5, AutoDock Vina 1.2.7, Open Babel 3.2.1, and Meeko 0.8.0. See `00_code/requirements-model.txt` and `00_code/requirements-analysis.txt`.
 
-## Checkpoints
+## MorphED-Pocket V3 architecture (JCIM manuscript)
 
-Extract the benchmark and weights. Repeating the commands checks and reuses byte-identical files.
+MorphED-Pocket V3 initializes from the pretrained MorphED-Ligand epoch-20 EMA checkpoint (11,318,235 parameters) and **freezes 100% of the pretrained ligand 3D CNN encoder and 8-layer EGNN denoiser (90.51% of total parameters)**, preserving an unmixed ligand pathway for atom-type and bond-type prediction. Only three lightweight coordinate-only pocket components totaling **1,186,861 parameters (9.49% of 12,505,096)** are trained in a single 15-epoch stage (~65 min on 1 × NVIDIA GeForce RTX 4090):
 
-```sh
-python attachments.py ../downloads benchmark --extract
-python attachments.py ../downloads weights --extract
-python 00_code/check_models.py
-```
+| Module | Status | Parameters | Share (%) |
+| --- | --- | ---: | ---: |
+| Pretrained ligand 3D CNN ($F_{\mathrm{L}}$) + 8-layer EGNN denoiser | Frozen | 11,318,235 | 90.51 |
+| Pocket 3D CNN encoder ($F_{\mathrm{P}}$) | Trainable | 294,528 | 2.36 |
+| Pocket density projection & residual gate ($g_{\mathrm{P}}$) | Trainable | 16,512 | 0.13 |
+| Layer-wise bond-smoothed directional RBF coordinate control ($\Delta x$) | Trainable | 409,129 | 3.27 |
+| Global rigid translation head ($\Delta r$) | Trainable | 466,692 | 3.73 |
+| **Total trainable coordinate-only pocket modules** | **Trainable** | **1,186,861** | **9.49** |
+| **Total model** | — | **12,505,096** | **100.00** |
 
-The checkpoint registry records the original file digest as `original_sha256` and the relocated copy as `sha256`. The original primary checkpoint digest is `73bde39dd5fd361d36e9169b03178b58194845d06ea7300673ca94a1863779e6`. Dataset paths inside the checkpoint configurations were replaced with portable references before reserialization. A CPU comparison verified all 7,807 tensor entries across eight checkpoints, including optimizer tensors.
+### V3 checkpoint and configs
 
-The two pocket checkpoints and MorphED-Blur load strictly. The original MorphED-Ligand checkpoint and the four representation checkpoints lack the four parameters of the optional `count_ed_feature_proj` module in the pretraining snapshot. The check requires the module to be disabled and the missing keys to match exactly. It checks the raw and exponential moving average (EMA) states separately.
+The final MorphED-Pocket V3 checkpoint and ablation YAML configs are distributed in release [`v0.2.0-v3-jcim`](https://github.com/TianDiHuAng/MorphED/releases/tag/v0.2.0-v3-jcim) (`MorphED-Pocket-V3-checkpoint.zip`):
 
-## Sampling interface
+- **Primary checkpoint**: `02_weights/morphed_pocket_v3/ckpt_epoch_15.pt`
+  - SHA-256: `43b7bcd266a8ef0cf6145e213784eaa664e06828e0b6c40cfcfd9ad53b26220d`
+- **Source snapshot**: `00_code/snapshots/morphed_pocket_v3/`
+- **YAML configurations** (`00_code/snapshots/morphed_pocket_v3/configs/`):
+  - `v3_arch6_pureL_bondSmoothLayerRBF_rigid_frozen.yaml` — **Full MorphED-Pocket (RBF + Rigid)** (primary manuscript model)
+  - `v3_arch5_pureL_bondSmoothLayerRBF_frozen.yaml` — **w/o Rigid translation (Bond-smoothed RBF only, ~720k trainable parameters, E(3)-equivariant coordinate updates)**
+  - `v3_arch7_pureL_rigidOnly_frozen.yaml` — **w/o Bond-smoothed RBF (Rigid translation only)**
+  - `v3_arch1_pureL_nodeAttn_rigid.yaml` — **+ Scalar node injection (feature-mixing ablation)**
 
-The two snapshots have distinct model definitions. The launcher selects the appropriate snapshot in a separate invocation. Examples for the first benchmark row follow. Each invocation requires a new output directory.
+### Training MorphED-Pocket V3
 
-```sh
-python 00_code/run_model.py --model ligand_only_clean --row 0 --out new_clean_row000
-python 00_code/run_model.py --model protein_pocket_filtered --row 0 --batch-index 0 --out new_pocket_row000_batch0
-```
-
-MorphED-Pocket uses 10 batches of 10 requests per pocket. Use batch indices 0 through 9 for the full set. The seed is 42 + 300000007 × batch index + 1000003 × zero-based row. The ligand-only variants request 100 samples. The benchmark combined previously saved products for unchanged inputs with new runs on changed inputs. Consult the source-selection table to distinguish them. CPU smoke tests exercised the launcher for one benchmark case in each implementation. The ligand-only test used one request and all 300 denoising steps. The pocket and representation tests each used one request and two steps to check input loading and output writing. Full-budget GPU generation remains to be independently reproduced.
-
-## Training inputs
-
-The primary pretraining volumes contain exactly 2,609,790 processed ChEMBL samples, split into 2,583,488 training and 26,302 validation rows. The seven [fine-tuning archives](https://github.com/TianDiHuAng/MorphED/releases/tag/finetuning-data-v1) contain 8,390 training and 1,033 validation samples. Their names and digests are listed in `optional.json`. Download these archives before running the fine-tuning commands below. Restore the ChEMBL volumes following [DATA.md](DATA.md), then prepare the lists for the stages you need.
-
-```sh
-python attachments.py ../downloads filtered-indices --extract
-python 00_code/prepare_runtime.py --stage pretraining --out runtime-pretraining
-python attachments.py ../downloads finetuning-indices finetuning-01 finetuning-02 finetuning-03 finetuning-04 finetuning-05 finetuning-06 --extract
-python 00_code/prepare_runtime.py --stage finetuning --out runtime-finetuning
-```
-
-The following commands document the archived stage order. Stage A used six epochs. Stage B ran for twelve epochs, and the validation criterion selected epoch eight for MorphED-Pocket. The Stage A command below starts from the supplied ligand-only epoch-20 checkpoint. The launcher uses the original sampling settings recorded in the checkpoint registry and code.
+After restoring the filtered PDB pocket fine-tuning set (`finetuning-data-v1`: 8,390 training / 1,033 validation complexes) and pretrained `ckpt_epoch_20.pt` (`v0.1.0-review`):
 
 ```sh
-PYTHONPATH=00_code/snapshots/pretraining/src python 00_code/snapshots/pretraining/scripts/train.py --config runtime-pretraining/ligand_only_clean.json --out new_clean_training
-PYTHONPATH=00_code/snapshots/pocket_finetuning/src python 00_code/snapshots/pocket_finetuning/scripts/train.py --config runtime-finetuning/pocket_stage_a.json --resume 02_weights/ligand_only_clean/ckpt_epoch_20.pt --out new_stage_a
-PYTHONPATH=00_code/snapshots/pocket_finetuning/src python 00_code/snapshots/pocket_finetuning/scripts/train.py --config runtime-finetuning/protein_pocket_filtered.json --resume new_stage_a/clean_filtered_6a_stage_a/checkpoints/ckpt_best.pt --out new_stage_b
+PYTHONPATH=00_code/snapshots/morphed_pocket_v3/src \
+python 00_code/snapshots/morphed_pocket_v3/scripts/train.py \
+  --config 00_code/snapshots/morphed_pocket_v3/configs/v3_arch6_pureL_bondSmoothLayerRBF_rigid_frozen.yaml \
+  --resume 02_weights/ligand_only_clean/ckpt_epoch_20.pt \
+  --out runs/morphed_pocket_v3
 ```
 
-Dataset lists and runtime configurations were checked against the released inputs. CPU smoke tests completed forward and backward passes, validation, and checkpoint saving through the training entry points. They used one training and one validation sample for pretraining, and two of each for the pocket stages, over one epoch. The fine-tuning tests loaded the supplied predecessor checkpoints with the recorded resume settings. Full training runs remain to be independently reproduced.
+### Guided and bare sampling
+
+All primary MorphED-Pocket V3 results use the epoch-15 EMA checkpoint, 300 uniform descending steps (`renoise_clean`), seed 42, ring-aware geometry projection (5 iterations, strength 0.15, adaptive short-bond trigger 0.78× / target 0.82×), pocket guidance (`t <= 220`, clash 0.25, boundary 0.06), and clash-safe guidance (ligand 0.55, clash 0.80, boundary 0.05, anchor 0.40, max step 0.12 Å):
+
+```sh
+PYTHONPATH=00_code/snapshots/morphed_pocket_v3/src \
+python 00_code/snapshots/morphed_pocket_v3/scripts/test_generate_protein_sharded.py \
+  --ckpt 02_weights/morphed_pocket_v3/ckpt_epoch_15.pt \
+  --list 01_data/asbe206_runtime.triplets.txt \
+  --item-start 0 --max-items 1 --num-mols-per-item 100 --steps 300 --seed 42 \
+  --sample-step-mode renoise_clean --step-schedule uniform --edge-distance-prior-strength 0.05 \
+  --predict-atom-count --use-gt-atom-count --use-ema --no-repair \
+  --discrete-sample-impl fixed_gumbel --discrete-init-mode dense_random \
+  --enable-protein-condition \
+  --stepwise-repair --stepwise-repair-proj-strength 0.15 --stepwise-repair-ring-aware \
+  --stepwise-repair-proj-steps 5 --stepwise-repair-adaptive-extra-proj \
+  --stepwise-repair-extra-proj-steps 2 --stepwise-repair-extra-proj-start-t 60 \
+  --stepwise-repair-short-bond-trigger 0.78 --stepwise-repair-short-bond-target 0.82 \
+  --pocket-guidance --pocket-guidance-start-t 220 --pocket-clash-strength 0.25 --pocket-boundary-strength 0.06 \
+  --clashsafe-guidance --clashsafe-ligand-strength 0.55 --clashsafe-clash-strength 0.80 \
+  --clashsafe-boundary-strength 0.05 --clashsafe-anchor-strength 0.40 --clashsafe-max-step 0.12 \
+  --clashsafe-tail-density-threshold 0.35 --out outputs/morphed_pocket_v3_row000
+```
+
+For **Bare (unguided)** ablation evaluation, omit the `--stepwise-repair-ring-aware`, `--pocket-guidance`, and `--clashsafe-guidance` flags (matching Table 2 and Table S6).
+
+## Pretrained ligand models and archived v0.1.0 release
+
+The pretrained ligand-only model (`MorphED-Ligand`, 20 epochs on 2,583,488 filtered ChEMBL molecules) and multi-scale blur variant (`MorphED-Blur`) remain archived in release `v0.1.0-review` (`00_code/snapshots/pretraining/` and `02_weights/checkpoints.json`). The earlier two-stage pocket fine-tuning prototype (`00_code/snapshots/pocket_finetuning/`) is retained in `v0.1.0-review` for historical provenance only; all results in the current JCIM manuscript use **MorphED-Pocket V3** (`00_code/snapshots/morphed_pocket_v3/` and release `v0.2.0-v3-jcim`).
