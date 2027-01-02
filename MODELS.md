@@ -35,9 +35,11 @@ The final MorphED-Pocket V3 checkpoint and ablation YAML configs are distributed
 
 ### Training MorphED-Pocket V3
 
-After restoring the filtered PDB pocket fine-tuning set (`finetuning-data-v1`: 8,390 training / 1,033 validation complexes) and pretrained `ckpt_epoch_20.pt` (`v0.1.0-review`):
+After restoring the filtered PDB pocket fine-tuning set (`finetuning-data-v1`: 8,390 training / 1,033 validation complexes) and pretrained `ckpt_epoch_20.pt` (`v0.1.0-review`), generate the runtime training/validation lists referenced by the V3 YAML configs and run training from the repository root:
 
 ```sh
+python 00_code/prepare_runtime.py --stage finetuning --out runtime-finetuning
+
 PYTHONPATH=00_code/snapshots/morphed_pocket_v3/src \
 python 00_code/snapshots/morphed_pocket_v3/scripts/train.py \
   --config 00_code/snapshots/morphed_pocket_v3/configs/v3_arch6_pureL_bondSmoothLayerRBF_rigid_frozen.yaml \
@@ -49,11 +51,13 @@ python 00_code/snapshots/morphed_pocket_v3/scripts/train.py \
 
 All primary MorphED-Pocket V3 results use the epoch-15 EMA checkpoint, 300 uniform descending steps (`renoise_clean`), seed 42, ring-aware geometry projection (5 iterations, strength 0.15, adaptive short-bond trigger 0.78× / target 0.82×), pocket guidance (`t <= 220`, clash 0.25, boundary 0.06), and clash-safe guidance (ligand 0.55, clash 0.80, boundary 0.05, anchor 0.40, max step 0.12 Å):
 
+After extracting `MorphED-benchmark.zip` (`python attachments.py ../downloads benchmark --extract`, which populates `01_data/test_set/` referenced directly by `01_data/test_set.relative.triplets.txt`) and `MorphED-Pocket-V3-checkpoint.zip` into the repository root:
+
 ```sh
 PYTHONPATH=00_code/snapshots/morphed_pocket_v3/src \
 python 00_code/snapshots/morphed_pocket_v3/scripts/test_generate_protein_sharded.py \
   --ckpt 02_weights/morphed_pocket_v3/ckpt_epoch_15.pt \
-  --list 01_data/asbe206_runtime.triplets.txt \
+  --list 01_data/test_set.relative.triplets.txt \
   --item-start 0 --max-items 1 --num-mols-per-item 100 --steps 300 --seed 42 \
   --sample-step-mode renoise_clean --step-schedule uniform --edge-distance-prior-strength 0.05 \
   --predict-atom-count --use-gt-atom-count --use-ema --no-repair \

@@ -45,7 +45,7 @@ Key additional findings verified in the manuscript and Supporting Information:
 - **Physical plausibility directly in the binding pocket**: **80.64%** simultaneous 19-check PoseBusters `dock_fast` pass rate across all 20,600 attempts (**96.83%** minimum protein distance; **95.69%** all-19 pass rate among qualifying scaffold hops), outperforming unguided MorphED-Ligand by +36.23 percentage points and the strongest external 3D baseline (DiffSBDD) by +46.35 percentage points.
 - **In-situ & full AutoDock Vina scoring + ligand efficiency**: Strongest in-situ local-minimized Vina score among all nine generators (**−7.96 kcal/mol** at **0.51 Å** median RMSD) and strongest full redocking mean (**−9.26 kcal/mol**; **−9.45 kcal/mol** on qualifying hops; highest ligand efficiency **0.342 kcal/mol per heavy atom**); best qualifying hop per pocket averaged **−10.37 kcal/mol**, matching or surpassing the redocked native reference ligand in **163/191 covered pockets (85.3%)**.
 - **Novelty & medicinal-chemistry quality**: **99.81%** (4,276/4,284) isomeric and **99.70%** (4,271/4,284) non-isomeric novelty vs the 2.61M filtered ChEMBL pretraining set (**89.98%** novel typed Murcko scaffolds); **2,049 PAINS- and Brenk-free unique hops** across 161 pockets (mean QED 0.593, SA 3.401, pocket-mean Vina −9.54 kcal/mol).
-- **Protein homology generalization**: Global Needleman–Wunsch binding-site sequence-identity stratification against all 8,390 PDB pocket-training complexes confirms consistent performance on the 119 unrelated test pockets (<40% pocket identity: 82.22% All-19, 98.31% min. protein distance, 37.39% hops, −9.21 kcal/mol Vina).
+- **Protein homology generalization**: Global Needleman–Wunsch binding-site sequence-identity stratification against all 8,390 PDB pocket-training complexes supports consistent performance on the 119 low-identity test pockets (<40% pocket identity: 82.22% All-19, 98.31% min. protein distance, 37.39% hops, −9.21 kcal/mol Vina).
 
 ![PoseBusters 19-check waterfall](paper/figures/figure_5.png)
 
@@ -94,9 +94,19 @@ See [DATA.md](DATA.md) and [MODELS.md](MODELS.md) for extraction commands, SHA-2
 
 ## Training and sampling
 
-The complete MorphED-Pocket V3 source code and YAML configurations are included directly in `00_code/snapshots/morphed_pocket_v3/`.
+The complete MorphED-Pocket V3 source code and YAML configurations are included directly in `00_code/snapshots/morphed_pocket_v3/`. Run all commands below from the repository root.
 
-**Single-stage coordinate-only pocket training (15 epochs, ~65 min on 1 × RTX 4090):**
+**1. Prepare runtime dataset manifests:**
+
+```sh
+# For ASBE-206 sampling (extracts 01_data/test_set/ referenced by 01_data/test_set.relative.triplets.txt):
+python attachments.py ../downloads benchmark --extract
+
+# For single-stage pocket training (generates runtime-finetuning/finetuning_{train,validation}.triplets.txt):
+python 00_code/prepare_runtime.py --stage finetuning --out runtime-finetuning
+```
+
+**2. Single-stage coordinate-only pocket training (15 epochs, ~65 min on 1 × RTX 4090):**
 
 ```sh
 PYTHONPATH=00_code/snapshots/morphed_pocket_v3/src \
@@ -106,19 +116,29 @@ python 00_code/snapshots/morphed_pocket_v3/scripts/train.py \
   --out runs/morphed_pocket_v3
 ```
 
-**Guided sampling on ASBE-206:**
+**3. Full reproducible guided sampling on ASBE-206 (extract `MorphED-Pocket-V3-checkpoint.zip` into the repo root first):**
 
 ```sh
 PYTHONPATH=00_code/snapshots/morphed_pocket_v3/src \
 python 00_code/snapshots/morphed_pocket_v3/scripts/test_generate_protein_sharded.py \
   --ckpt 02_weights/morphed_pocket_v3/ckpt_epoch_15.pt \
-  --list 01_data/asbe206_runtime.triplets.txt \
-  --item-start 0 --max-items 1 --num-mols-per-item 100 --steps 300 --use-ema \
-  --enable-protein-condition --stepwise-repair --stepwise-repair-ring-aware \
-  --pocket-guidance --clashsafe-guidance --out outputs/morphed_pocket_v3_row000
+  --list 01_data/test_set.relative.triplets.txt \
+  --item-start 0 --max-items 1 --num-mols-per-item 100 --steps 300 --seed 42 \
+  --sample-step-mode renoise_clean --step-schedule uniform --edge-distance-prior-strength 0.05 \
+  --predict-atom-count --use-gt-atom-count --use-ema --no-repair \
+  --discrete-sample-impl fixed_gumbel --discrete-init-mode dense_random \
+  --enable-protein-condition \
+  --stepwise-repair --stepwise-repair-proj-strength 0.15 --stepwise-repair-ring-aware \
+  --stepwise-repair-proj-steps 5 --stepwise-repair-adaptive-extra-proj \
+  --stepwise-repair-extra-proj-steps 2 --stepwise-repair-extra-proj-start-t 60 \
+  --stepwise-repair-short-bond-trigger 0.78 --stepwise-repair-short-bond-target 0.82 \
+  --pocket-guidance --pocket-guidance-start-t 220 --pocket-clash-strength 0.25 --pocket-boundary-strength 0.06 \
+  --clashsafe-guidance --clashsafe-ligand-strength 0.55 --clashsafe-clash-strength 0.80 \
+  --clashsafe-boundary-strength 0.05 --clashsafe-anchor-strength 0.40 --clashsafe-max-step 0.12 \
+  --clashsafe-tail-density-threshold 0.35 --out outputs/morphed_pocket_v3_row000
 ```
 
-See [MODELS.md](MODELS.md) for the exact full guided sampling flags and ablation configurations (`v3_arch5` RBF-only, `v3_arch7` Rigid-only, `v3_arch1` + Scalar node injection).
+See [MODELS.md](MODELS.md) for bare (unguided) sampling flags and ablation configurations (`v3_arch5` RBF-only, `v3_arch7` Rigid-only, `v3_arch1` + Scalar node injection).
 
 ## Repository layout
 

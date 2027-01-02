@@ -6,7 +6,7 @@ The latest [V3 JCIM submission release (`v0.2.0-v3-jcim`)](https://github.com/Ti
 
 | File | Contents |
 | --- | --- |
-| `MorphED-Pocket-V3-checkpoint.zip` | Coordinate-only MorphED-Pocket V3 checkpoint (12.56M total / 1.19M trainable parameters) and inference config |
+| `MorphED-Pocket-V3-checkpoint.zip` | Coordinate-only MorphED-Pocket V3 checkpoint (12,505,096 total / 1,186,861 trainable parameters; 12.51M / 1.19M) and portable YAML configs |
 | `MorphED-Pocket-V3-structures-206x100.zip` | All 206 × 100 generated 3D SDF structures on ASBE-206 |
 | `MorphED-Pocket-V3-evaluation.zip` | Per-attempt 206 × 100 metrics, 10-arm controlled 206 × 10 ablation summary (`ablation_206x10_master_summary.csv`), 4-arm & 9-model in-situ Vina tables, unaligned in-situ All-19 table, and Needleman–Wunsch pocket sequence-identity stratification |
 | `MorphED-V3-SHA256SUMS.txt` | SHA-256 verification manifest for all V3 release archives |

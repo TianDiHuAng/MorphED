@@ -3,8 +3,8 @@ exp_name: v3_arch7_pureL_rigidOnly_frozen
 seed: 42
 device: cuda:0
 data:
-  train_list: /data/zhuwy/project/edmodel3/tmp/pocket_axis_clean_filtered_finetune_6a12b_20261218/inputs/train.triplets.txt
-  val_list: /data/zhuwy/project/edmodel3/tmp/pocket_axis_clean_filtered_finetune_6a12b_20261218/inputs/validation.triplets.txt
+  train_list: runtime-finetuning/finetuning_train.triplets.txt
+  val_list: runtime-finetuning/finetuning_validation.triplets.txt
   list_format: protein
   sdf_name: structures/ligand.sdf
   cctbx_name: ed_arrays/ligand_ED.npy
