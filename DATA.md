@@ -1,16 +1,29 @@
 # Datasets and archived results
 
-## Downloads
+## Current MorphED-Pocket (V3) JCIM Release (`v0.2.0-v3-jcim`)
 
-The [benchmark release](https://github.com/TianDiHuAng/MorphED/releases/tag/v0.1.0-review) contains the five benchmark, result, structure, weight, and index ZIP files with their checksum list, plus `MorphED-SI-data.zip` and its dedicated checksum list for the detailed Supporting Information tables, audits, examples, and docking protocol files.
+The latest [V3 JCIM submission release (`v0.2.0-v3-jcim`)](https://github.com/TianDiHuAng/MorphED/releases/tag/v0.2.0-v3-jcim) provides the coordinate-only MorphED-Pocket checkpoint, all 206 × 100 generated 3D SDF structures, and full evaluation/ablation/in-situ/homology archives reproducing the current manuscript (**7,753 qualifying scaffold hops / 37.64% across 191/206 pockets**, **4,789 topology hops / 23.25%**, **80.64% PoseBusters All-19**, **6,331 unaligned in-situ All-19 hops / 30.73%**, **−9.26 kcal/mol** full Vina redocking mean, and **−7.96 kcal/mol** in-situ local-minimized Vina mean):
+
+| File | Contents |
+| --- | --- |
+| `MorphED-Pocket-V3-checkpoint.zip` | Coordinate-only MorphED-Pocket V3 checkpoint (12.56M total / 1.19M trainable parameters) and inference config |
+| `MorphED-Pocket-V3-structures-206x100.zip` | All 206 × 100 generated 3D SDF structures on ASBE-206 |
+| `MorphED-Pocket-V3-evaluation.zip` | Per-attempt 206 × 100 metrics, 10-arm controlled 206 × 10 ablation summary (`ablation_206x10_master_summary.csv`), 4-arm & 9-model in-situ Vina tables, unaligned in-situ All-19 table, and Needleman–Wunsch pocket sequence-identity stratification |
+| `MorphED-V3-SHA256SUMS.txt` | SHA-256 verification manifest for all V3 release archives |
+
+Summary tables in this repository (`summary/metrics.csv.gz`, `summary/expected.csv`, `paper/per_pocket.csv`, and `paper/v3_tables/`) already reflect this current V3 release and are continuously verified by `python -I verify.py summary`.
+
+## Shared Benchmark, Pretraining, and Historical `v0.1.0-review` Comparator Downloads
+
+The [shared benchmark and historical `v0.1.0-review` release](https://github.com/TianDiHuAng/MorphED/releases/tag/v0.1.0-review) contains the ASBE-206 test inputs, external-comparator structures/scores, and the superseded historical `v0.1.0` MorphED-Pocket archive (`7,437` scaffold hops / `36.10%` across `187` pockets):
 
 | File | Contents | Verification group |
 | --- | --- | --- |
 | `MorphED-benchmark.zip` | The final 206 test inputs, including reference structures, density arrays, and Cartesian grids | `benchmark` |
-| `MorphED-results.zip` | Per-attempt measurements, attempt-to-structure mapping, source selection, representation results, and stored docking scores | `results` |
-| `MorphED-structures.zip` | Generated SDF files for the main comparison and representation study | `features`, together with benchmark and results |
-| `MorphED-weights.zip` | Eight relocated model checkpoints | `weights` |
-| `MorphED-SI-data.zip` | Detailed SI candidate and pocket summaries, shortlists, audit tables and scripts, examples, model manifests, and docking coverage and protocol | `supporting-data/` |
+| `MorphED-results.zip` | Historical `v0.1.0` per-attempt measurements, external comparator records, and stored docking scores | `results` |
+| `MorphED-structures.zip` | External-comparator and historical `v0.1.0` generated SDF files | `features`, together with benchmark and results |
+| `MorphED-weights.zip` | Pretrained MorphED-Ligand and historical `v0.1.0` checkpoints | `weights` |
+| `MorphED-SI-data.zip` | Historical `v0.1.0` SI tables, audits, and docking protocol files | `supporting-data/` |
 | `MorphED-filtered-indices.zip` | Filtered pretraining index and train/validation membership | `pretraining` |
 
 The [filtered ChEMBL release](https://github.com/TianDiHuAng/MorphED/releases/tag/chembl-filtered-v1) contains 201 independent `tar.zst` volumes and their checksum list. [attachments.json](attachments.json), [optional.json](optional.json), and [pretraining.json](pretraining.json) record the archive sizes and SHA-256 digests. The [pocket fine-tuning release](https://github.com/TianDiHuAng/MorphED/releases/tag/finetuning-data-v1) contains six data ZIP files, an index ZIP file, and a checksum list. Their sizes and digests are recorded in `optional.json`.
@@ -25,7 +38,7 @@ python -I verify.py benchmark
 python -I verify.py features
 ```
 
-Use the [analysis environment](environment/README.md#analysis) for these checks. The `features` group reads 13,397 eligible MorphED-Pocket candidates and recomputes the shape alignment, pharmacophore F1, donor-label sensitivity, and pocket summaries. The standard rule gives 7,437 scaffold hops. Excluding nitrogen donor labels without an attached hydrogen gives 7,641. Some archived SDF headers specify 2D despite nonzero Z coordinates. RDKit reads these coordinates as 3D.
+Use the [analysis environment](environment/README.md#analysis) for these historical `v0.1.0` checks. The `features` group verifies the superseded `v0.1.0` MorphED-Pocket archive (13,397 eligible candidates; 7,437 scaffold hops under the standard rule; 7,641 excluding nitrogen donor labels without an attached hydrogen). For the current coordinate-only V3 manuscript results (**7,753 scaffold hops / 37.64% across 191 pockets**), use `v0.2.0-v3-jcim` above and `paper/v3_tables/`. Some archived SDF headers specify 2D despite nonzero Z coordinates. RDKit reads these coordinates as 3D.
 
 ## ASBE-206
 
